@@ -254,11 +254,6 @@ function reveals() {
   const line = $('[data-timeline-line]');
   if (line) gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '[data-timeline]', start: 'top 70%', end: 'bottom 70%', scrub: true } });
 
-  const mega = $('[data-mega]');
-  if (mega) {
-    const s = SplitText.create(mega, { type: 'chars' });
-    gsap.from(s.chars, { yPercent: 100, stagger: 0.03, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: mega, start: 'top 95%', once: true } });
-  }
 
   $$('.cta-watermark svg').forEach((svg) =>
     gsap.fromTo(svg, { rotate: -15 }, { rotate: 15, ease: 'none', scrollTrigger: { trigger: svg.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } })

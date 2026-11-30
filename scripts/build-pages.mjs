@@ -111,7 +111,6 @@ function footer() {
         <ul class="footer-contact">${contactLines()}</ul>
       </div>
     </div>
-    <div class="footer-mega" aria-hidden="true"><span data-mega>${site.name}</span></div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${esc(site.firm)}. All rights reserved.</span>
       <span>Information only · Not legal advice · ${site.city}</span>
