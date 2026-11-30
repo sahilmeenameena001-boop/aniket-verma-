@@ -353,7 +353,6 @@ function home() {
   <div class="container advocate-grid">
     <div class="advocate-portrait">
       <div class="img-reveal portrait-frame" data-img-reveal>${img('ankit-verma', 'Portrait of Ankit Verma')}</div>
-      <div class="portrait-ring" aria-hidden="true"></div>
     </div>
     <div class="advocate-copy">
       ${eyebrow('The advocate', true)}
