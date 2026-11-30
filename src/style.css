@@ -144,10 +144,14 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
 .has-cursor .cursor { display: block; }
 .cursor span {
   position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
-  background: var(--gold); mix-blend-mode: difference; transition: transform 0.45s var(--ease), background 0.3s;
+  background: var(--gold); box-shadow: 0 0 0 1.5px rgba(255, 253, 249, 0.85), 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.45s var(--ease), background 0.3s, box-shadow 0.3s;
 }
-.cursor.is-link span { transform: scale(4); background: rgba(201, 164, 107, 0.35); mix-blend-mode: normal; }
-.cursor.is-view span { transform: scale(8); background: rgba(166, 124, 46, 0.85); mix-blend-mode: normal; }
+/* The gold dot is the only cursor on laptops/PCs */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.cursor { z-index: 2000; }
+.cursor.is-link span { transform: scale(4); background: rgba(201, 164, 107, 0.35); box-shadow: 0 0 0 0.4px rgba(166, 124, 46, 0.9); }
+.cursor.is-view span { transform: scale(8); background: rgba(166, 124, 46, 0.85); box-shadow: none; }
 .cursor.is-view span::after {
   content: 'VIEW'; position: absolute; inset: 0; display: grid; place-items: center;
   font: 700 2px/1 var(--sans); letter-spacing: 0.1em; color: var(--white);

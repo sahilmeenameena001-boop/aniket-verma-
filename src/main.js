@@ -391,9 +391,16 @@ function cursor() {
   const c = $('[data-cursor]');
   if (!c || !finePointer || reduced) return c && c.remove();
   html.classList.add('has-cursor');
-  const xTo = gsap.quickTo(c, 'x', { duration: 0.35, ease: 'power3' });
-  const yTo = gsap.quickTo(c, 'y', { duration: 0.35, ease: 'power3' });
-  window.addEventListener('mousemove', (e) => { xTo(e.clientX); yTo(e.clientY); });
+  // The dot replaces the system cursor, so it tracks the pointer with no lag.
+  gsap.set(c, { autoAlpha: 0 });
+  const xSet = gsap.quickSetter(c, 'x', 'px');
+  const ySet = gsap.quickSetter(c, 'y', 'px');
+  let shown = false;
+  window.addEventListener('mousemove', (e) => {
+    xSet(e.clientX);
+    ySet(e.clientY);
+    if (!shown) { shown = true; gsap.to(c, { autoAlpha: 1, duration: 0.2 }); }
+  }, { passive: true });
   document.addEventListener('mouseover', (e) => {
     const t = e.target.closest('a, button, [data-tilt], input, select, textarea, label');
     c.classList.toggle('is-link', !!t && !t.closest('.insight-card, .practice-card, .feature-insight'));
