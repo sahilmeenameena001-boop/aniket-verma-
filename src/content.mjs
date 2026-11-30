@@ -4,8 +4,8 @@
 
 export const site = {
   name: 'Ankit Verma',
-  firm: 'Law Chambers of Ankit Verma & Associates',
-  short: 'Law Chambers of Ankit Verma',
+  firm: 'Ankit Verma & Associates',
+  short: 'Ankit Verma & Associates',
   role: 'Advocate',
   city: 'New Delhi',
   // Fill these in once confirmed by the client. Empty values are hidden on the site.

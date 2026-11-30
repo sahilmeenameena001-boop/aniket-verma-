@@ -3,11 +3,14 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, practices, pillars, homeFaqs, articles, processSteps } from '../src/content.mjs';
-import { AV, SCALES } from '../src/marks.js';
+import { AV, SCALES, WORDMARK, WORDMARK_VIEWBOX } from '../src/marks.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+
+const wordmark = (cls = '') => `<svg class="wordmark ${cls}" viewBox="${WORDMARK_VIEWBOX}" role="img" aria-label="${esc(site.firm)}"><path d="${WORDMARK}"/></svg>`;
+const lockup = (cls = '') => `<span class="lockup ${cls}">${mark()}${wordmark()}</span>`;
 
 const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="0 0 52 48" aria-hidden="true"><path class="mark-path" d="${AV}"/></svg>`;
 
@@ -54,7 +57,7 @@ function header(active) {
   <div class="container header-inner">
     <a class="brand" href="/" data-logo aria-label="${esc(site.firm)} — home">
       ${mark()}
-      <span class="brand-text"><strong>${site.name}</strong><small>Law Chambers &amp; Associates</small></span>
+      <span class="brand-text"><strong>${site.name}</strong><small>&amp; Associates · Advocates</small></span>
     </a>
     <nav class="nav" aria-label="Primary"><ul>${links}</ul></nav>
     <a class="btn btn-gold btn-sm magnetic header-cta" href="/contact/"><span>Let's talk</span>${arrow}</a>
@@ -86,11 +89,11 @@ function footer() {
     <p><strong>Bar Council of India Disclaimer:</strong> As per the rules of the Bar Council of India, advocates are not permitted to solicit work or advertise. This website is meant only to provide information about ${esc(site.name)} and the areas of practice, at the visitor's own request. By accessing it, you acknowledge that no form of solicitation, advertisement or inducement has taken place. Nothing here is legal advice, and reading it does not create an advocate–client relationship.</p>
   </div>
 </section>
-<footer class="site-footer">
+<footer class="site-footer" id="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand brand-light" href="/" data-logo>${mark()}<span class="brand-text"><strong>${site.name}</strong><small>Law Chambers &amp; Associates</small></span></a>
+        <a class="brand-lockup" href="/" data-logo aria-label="${esc(site.firm)} — home">${lockup()}</a>
         <p class="footer-quote">“Grounded in law. Guided by purpose.”</p>
         <p>Advocate practising criminal, cheque bounce, civil, commercial, insolvency and writ matters in ${site.city}.</p>
         <a class="btn btn-outline-light btn-sm magnetic" href="/contact/"><span>Request a callback</span>${arrow}</a>
@@ -121,7 +124,7 @@ const chrome = `
 <div class="loader" data-loader aria-hidden="true">
   <div class="loader-inner">
     <svg class="loader-mark" viewBox="0 0 52 48"><path data-loader-path d="${SCALES}"/></svg>
-    <div class="loader-name"><span>${site.name}</span></div>
+    <div class="loader-name"><span>${wordmark()}</span></div>
     <div class="loader-count"><span data-loader-count>0</span>%</div>
   </div>
 </div>
@@ -288,7 +291,7 @@ function home() {
       </div>
       <div class="hero-seal" data-hero-seal aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="seal-c" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-        <text><textPath href="#seal-c">LAW CHAMBERS · ANKIT VERMA · NEW DELHI · </textPath></text></svg>
+        <text><textPath href="#seal-c">ANKIT VERMA &amp; ASSOCIATES · NEW DELHI · </textPath></text></svg>
         ${mark('seal-mark')}
       </div>
     </div>

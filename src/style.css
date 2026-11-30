@@ -11,7 +11,8 @@
   --gold: #a67c2e;
   --gold-2: #c9a46b;
   --gold-soft: rgba(166, 124, 46, 0.14);
-  --maroon: #7b2936;
+  --maroon: #38283d; /* logo plum */
+  --plum: #38283d;
   --text: #1d2024;
   --muted: #5d5f63;
   --muted-light: rgba(234, 229, 223, 0.68);
@@ -684,3 +685,15 @@ tr:hover td { background: var(--gold-soft); }
 .why-media img { object-position: 50% 88%; }
 .page-hero-img { object-position: 50% 60%; }
 img[src*="constitution"] { object-position: 50% 88%; }
+
+/* Official logo (extracted from LOGO/AV 1.pdf) */
+.mark { aspect-ratio: 52 / 48; }
+.wordmark { display: block; width: 100%; height: auto; fill: currentColor; }
+.loader-name { width: min(340px, 70vw); color: var(--paper-2); }
+.loader-mark { width: 150px; }
+.brand-lockup { display: inline-block; color: var(--paper-2); }
+.lockup { display: grid; justify-items: start; gap: 14px; width: 260px; }
+.lockup .mark { width: 62px; }
+.lockup .wordmark { width: 100%; }
+.brand-lockup:hover .wordmark { color: var(--gold-2); transition: color 0.5s; }
+.footer-brand .footer-quote { margin-top: 30px; }
