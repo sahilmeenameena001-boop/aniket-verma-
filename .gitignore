@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vite/
+# Old placeholder export (contains another firm's assets) and internal research data
+_legacy-export/
+inex-*.json
+photos/
