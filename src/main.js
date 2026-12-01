@@ -198,13 +198,12 @@ function heroIntro() {
   const title = $('[data-hero-title]');
   if (!title) return;
   const split = SplitText.create(title, { type: 'words,chars', mask: 'words' });
-  gsap.set('[data-hero-title], [data-hero-item], [data-hero-card], [data-hero-seal]', { visibility: 'visible' });
+  gsap.set('[data-hero-title], [data-hero-item], [data-hero-seal]', { visibility: 'visible' });
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from(split.chars, { yPercent: 110, duration: 1.1, stagger: 0.018 })
     .from('[data-hero-item]', { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.3)
-    .from('[data-hero-arch]', { clipPath: 'inset(100% 0 0 0 round 999px 999px 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0.1)
+    .from('[data-hero-arch]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, 0.1)
     .from('[data-hero-arch] img', { scale: 1.4, duration: 1.8 }, 0.1)
-    .from('[data-hero-card]', { x: -40, autoAlpha: 0, duration: 1 }, 0.9)
     .from('[data-hero-seal]', { scale: 0, rotate: -90, duration: 1.2 }, 1);
   gsap.to('[data-hero-seal] svg', { rotate: 360, duration: 24, repeat: -1, ease: 'none' });
 
@@ -214,7 +213,6 @@ function heroIntro() {
     gsap.to('.hero-watermark', { yPercent: 25, rotate: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
   gsap.to('[data-hero-arch] img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('[data-hero-card]', { y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 }
 
 /* ---------------- Scroll animations ---------------- */

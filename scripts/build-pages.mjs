@@ -19,6 +19,7 @@ const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="0 0 52 48" aria-hi
 const img = (name, alt, cls = '', eager = false) =>
   `<img class="${cls}" src="/images/${name}.webp" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
+const arrowUp = `<svg class="ico-arrow ico-arrow-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>`;
 const arrow = `<svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 const icons = {
   clarity: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>',
@@ -147,7 +148,7 @@ const chrome = `
 </div>`;
 
 function layout({ title, description, active, body, bodyClass = '' }) {
-  return `<!doctype html>
+  return titleCaseParagraphs(`<!doctype html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
@@ -171,7 +172,7 @@ ${body}
 ${footer()}
 </body>
 </html>
-`;
+`);
 }
 
 // ---------- Reusable blocks ----------
@@ -265,6 +266,37 @@ const contactSection = () => `
   </div>
 </section>`;
 
+
+// ---------- Paragraph title case ----------
+// Client style: every word in a paragraph starts with a capital letter, except short
+// prepositions, articles and conjunctions (unless they start a sentence). Words that
+// already contain a capital or a digit (acronyms, citations, statute names) are left alone.
+const SMALL_WORDS = new Set(
+  'a an the and but or nor for so yet as at by in of off on per to up via vs v with from into onto upon over under than till until within without among about above across after against along around before behind below beneath beside between beyond despite down during except inside near outside past since through throughout toward towards unlike'.split(' ')
+);
+function titleCaseText(text, state) {
+  return text.replace(/(&[#a-zA-Z0-9]+;)|([A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’]*)|([^A-Za-zÀ-ɏ&]+|&)/g, (m, ent, word, gap) => {
+    if (ent) return ent;
+    if (gap !== undefined) {
+      // A new sentence starts after . ! ? or : (optionally followed by a closing quote/bracket).
+      if (/[.!?:]["”’)]*\s+$/.test(gap)) state.start = true;
+      return gap;
+    }
+    const start = state.start;
+    state.start = false;
+    if (/[A-Z0-9]/.test(word)) return word;
+    if (!start && SMALL_WORDS.has(word.toLowerCase())) return word;
+    return word.charAt(0).toUpperCase() + word.slice(1);
+  });
+}
+function titleCaseParagraphs(html) {
+  return html.replace(/<(p|blockquote)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (all, tag, attrs = '', inner) => {
+    const state = { start: true };
+    const out = inner.split(/(<[^>]+>)/).map((part) => (part.startsWith('<') ? part : titleCaseText(part, state))).join('');
+    return `<${tag}${attrs}>${out}</${tag}>`;
+  });
+}
+
 // ---------- Pages ----------
 function home() {
   const body = `
@@ -272,27 +304,25 @@ function home() {
   <div class="hero-watermark" aria-hidden="true"><svg viewBox="0 0 52 48"><path data-draw d="${SCALES}"/></svg></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker" data-hero-item><span class="dot"></span>Advocate · ${site.city}</p>
-      <h1 class="hero-title" data-hero-title>Counsel that <em>stands</em> its ground</h1>
-      <p class="hero-lead" data-hero-item>Criminal, cheque bounce, civil, commercial, insolvency and writ matters before the Delhi High Court and the courts of Delhi, handled with clarity and conviction.</p>
+      <p class="hero-kicker" data-hero-item><span class="dot"></span>Advocacy · Public Law · Disputes</p>
+      <h1 class="hero-title" data-hero-title>The exercise of <em>authority.</em> The protection of <em>rights.</em></h1>
+      <p class="hero-lead" data-hero-item>Our practice brings together government representation and independent litigation, addressing questions of public authority, personal liberty, civil rights and legal responsibility before the Delhi High Court and Delhi's district judiciary.</p>
       <div class="hero-actions" data-hero-item>
-        <a class="btn btn-gold magnetic" href="/contact/"><span>Schedule an appointment</span>${arrow}</a>
-        <a class="btn btn-outline-light" href="/practice-areas/"><span>Explore practice</span></a>
+        <a class="hero-discover" href="/practice-areas/"><span>Discover our practice</span>${arrowUp}</a>
       </div>
-      <ul class="hero-values" data-hero-item>${site.values.map((v) => `<li><span class="dot"></span>${v}</li>`).join('')}</ul>
     </div>
     <div class="hero-visual">
-      <div class="hero-arch" data-hero-arch>${img('scales-desk', 'Scales of justice on an advocate\'s desk', 'hero-img', true)}</div>
-      <div class="hero-card" data-hero-card>
-        ${img('ankit-verma', 'Ankit Verma, Advocate', 'hero-card-img', true)}
-        <div><strong>${site.name}</strong><small>Advocate · B.A. LL.B.</small></div>
-      </div>
+      <figure class="hero-frame">
+        <div class="hero-arch" data-hero-arch>${img('supreme-court-bw', 'The Supreme Court of India, New Delhi, in black and white', 'hero-img', true)}</div>
+        <figcaption class="photo-credit" data-hero-item>Supreme Court of India · Photo: <a href="https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_01.jpg" target="_blank" rel="noopener">Subhashish Panigrahi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (converted to black &amp; white)</figcaption>
+      </figure>
       <div class="hero-seal" data-hero-seal aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="seal-c" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
         <text><textPath href="#seal-c">ANKIT VERMA &amp; ASSOCIATES · NEW DELHI · </textPath></text></svg>
         ${mark('seal-mark')}
       </div>
     </div>
+    <div class="hero-foot" data-hero-item><span>New Delhi · High Court &amp; District Judiciary</span></div>
   </div>
   <a class="scroll-cue" href="#intro" aria-label="Scroll to content"><span></span></a>
 </section>
