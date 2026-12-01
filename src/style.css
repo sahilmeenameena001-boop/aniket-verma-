@@ -741,3 +741,6 @@ img[src*="constitution"] { object-position: 50% 88%; }
 .hero-arch { border: 0; }
 .byline img { border-radius: 6px; }
 @media (max-width: 900px) { .hero-seal { right: 10px; top: -40px; } }
+.footer-credit { margin: 14px 0 0; font-size: 0.68rem; color: rgba(234, 229, 223, 0.38); }
+.footer-credit a { text-decoration: underline; text-underline-offset: 2px; }
+.footer-credit a:hover { color: var(--gold-2); }

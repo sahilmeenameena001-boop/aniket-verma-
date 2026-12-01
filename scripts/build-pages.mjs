@@ -81,7 +81,7 @@ const contactLines = () =>
     .filter(Boolean)
     .join('');
 
-function footer() {
+function footer(credit = '') {
   return `
 <section class="disclaimer-band">
   <div class="container disclaimer-inner" data-reveal>
@@ -115,6 +115,7 @@ function footer() {
       <span>© ${new Date().getFullYear()} ${esc(site.firm)}. All rights reserved.</span>
       <span>Information only · Not legal advice · ${site.city}</span>
     </div>
+    ${credit ? `<p class="footer-credit">${credit}</p>` : ''}
   </div>
 </footer>`;
 }
@@ -147,7 +148,7 @@ const chrome = `
   </div>
 </div>`;
 
-function layout({ title, description, active, body, bodyClass = '' }) {
+function layout({ title, description, active, body, bodyClass = '', credit = '' }) {
   return titleCaseParagraphs(`<!doctype html>
 <html lang="en-IN">
 <head>
@@ -169,7 +170,7 @@ ${header(active)}
 <main id="main">
 ${body}
 </main>
-${footer()}
+${footer(credit)}
 </body>
 </html>
 `);
@@ -314,7 +315,6 @@ function home() {
     <div class="hero-visual">
       <figure class="hero-frame">
         <div class="hero-arch" data-hero-arch>${img('supreme-court-bw', 'The Supreme Court of India, New Delhi, in black and white', 'hero-img', true)}</div>
-        <figcaption class="photo-credit" data-hero-item>Supreme Court of India · Photo: <a href="https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_01.jpg" target="_blank" rel="noopener">Subhashish Panigrahi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (converted to black &amp; white)</figcaption>
       </figure>
       <div class="hero-seal" data-hero-seal aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="seal-c" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
@@ -524,6 +524,8 @@ ${contactSection()}`;
     active: '/',
     body,
     bodyClass: 'page-home',
+    // Required attribution for the CC BY-SA 4.0 hero photo.
+    credit: 'Hero photo: Supreme Court of India by <a href="https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_01.jpg" target="_blank" rel="noopener">Subhashish Panigrahi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, converted to black and white.',
   });
 }
 
