@@ -402,7 +402,7 @@ function home() {
       <p data-reveal>Over the past decade, Ankit Verma's professional journey has encompassed both the representation of public institutions and litigation concerning the rights, liberties and obligations of individuals. His practice before the Delhi High Court and Delhi's district judiciary spans criminal justice, civil disputes, family law and the enforcement of financial obligations.</p>
       <p data-reveal>His appointments as Central Government Pleader and Senior Panel Counsel for the Union of India, alongside his professional association with the erstwhile North Delhi Municipal Corporation, have brought an institutional dimension to his litigation experience. Together, these different responsibilities inform the professional perspective upon which Ankit Verma &amp; Associates is founded.</p>
       <ul class="advocate-facts" data-reveal>
-        <li><span>Education</span>${site.education.degree}, ${site.education.year}</li>
+        <li><span>Union of India</span>Senior Panel Counsel</li>
         <li><span>Courts</span><abbr title="Supreme Court &amp; High Court">SC &amp; HC</abbr></li>
         <li><span>Based in</span>${site.city}</li>
       </ul>
