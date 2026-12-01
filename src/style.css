@@ -744,3 +744,10 @@ img[src*="constitution"] { object-position: 50% 88%; }
 .footer-credit { margin: 14px 0 0; font-size: 0.68rem; color: rgba(234, 229, 223, 0.38); }
 .footer-credit a { text-decoration: underline; text-underline-offset: 2px; }
 .footer-credit a:hover { color: var(--gold-2); }
+
+/* ===== Section rhythm: alternating light tones + tighter spacing ===== */
+:root { --section: clamp(72px, 8.5vw, 124px); }
+section.tone-a { background: var(--paper); }
+section.tone-b { background: var(--paper-2); }
+.disclaimer-band.tone-a, .disclaimer-band.tone-b { border-top: 1px solid var(--line); }
+.trio { margin-top: clamp(48px, 6vw, 80px); }

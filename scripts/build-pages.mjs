@@ -149,7 +149,7 @@ const chrome = `
 </div>`;
 
 function layout({ title, description, active, body, bodyClass = '', credit = '' }) {
-  return titleCaseParagraphs(`<!doctype html>
+  return toneSections(titleCaseParagraphs(`<!doctype html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
@@ -173,7 +173,7 @@ ${body}
 ${footer(credit)}
 </body>
 </html>
-`);
+`));
 }
 
 // ---------- Reusable blocks ----------
@@ -267,6 +267,25 @@ const contactSection = () => `
   </div>
 </section>`;
 
+
+
+// ---------- Section tones ----------
+// Consecutive light sections alternate between ivory (tone-a) and warm beige (tone-b), so
+// the start of every new section is visible. Dark sections and the gold marquee reset the run.
+function toneSections(html) {
+  let next = 'a';
+  return html.replace(/<section class="([^"]*)"([^>]*)>/g, (tag, cls, rest) => {
+    const classes = cls.split(/\s+/);
+    if (/data-dark/.test(rest) || classes.includes('marquee')) {
+      next = 'a';
+      return tag;
+    }
+    if (!classes.includes('section') && !classes.includes('disclaimer-band')) return tag;
+    const tone = `tone-${next}`;
+    next = next === 'a' ? 'b' : 'a';
+    return `<section class="${cls} ${tone}"${rest}>`;
+  });
+}
 
 // ---------- Paragraph title case ----------
 // Client style: every word in a paragraph starts with a capital letter, except short
