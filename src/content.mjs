@@ -13,7 +13,7 @@ export const site = {
   // Fill these in once confirmed by the client. Empty values are hidden on the site.
   phone: '',
   email: '',
-  address: 'Patiala House Courts, New Delhi',
+  address: 'Chamber No. 3, Patiala House Court, New Delhi',
   formEndpoint: '', // e.g. a Formspree / Web3Forms URL
   linkedin: LINKEDIN,
   values: ['Clarity', 'Innovation', 'Responsiveness', 'Integrity'],
