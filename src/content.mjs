@@ -399,3 +399,58 @@ export const processSteps = [
   ['04', 'Arguments', 'The matter is argued on facts and law, supported by precedent and the documents on file.'],
   ['05', 'Orders & Beyond', 'The order is explained plainly, followed by compliance, execution or appeal where warranted.'],
 ];
+
+// About page timeline ("Our professional journey"), client copy. Images: public/images/tl-*.webp
+export const journey = [
+  {
+    label: 'Independent litigation',
+    title: 'Foundations in litigation',
+    org: '',
+    image: 'tl-1',
+    body: [
+      "The foundations of Ankit Verma's professional practice lie in litigation before the Delhi High Court and Delhi's district judiciary. His experience encompasses proceedings concerning personal liberty, criminal liability, civil rights, familial obligations and the enforcement of financial liabilities.",
+      'These different areas of practice have provided the foundation for an understanding of the law informed by the circumstances and interests of those whose rights fall for judicial determination.',
+    ],
+  },
+  {
+    label: '2022 · Government appointment',
+    title: 'Central Government Pleader',
+    org: 'Delhi High Court',
+    image: 'tl-2',
+    body: [
+      "The appointment as Central Government Pleader before the Delhi High Court in 2022 marked an important development in Ankit Verma's professional journey.",
+      'Government representation introduced a further dimension to his litigation practice, bringing the responsibilities of public institutions, the exercise of administrative authority and the interpretation of statutory obligations within its professional ambit.',
+    ],
+  },
+  {
+    label: 'March 2022 · Institutional representation',
+    title: 'North Delhi Municipal Corporation',
+    org: 'Advocate',
+    image: 'tl-3',
+    body: [
+      "Ankit Verma's professional association with the erstwhile North Delhi Municipal Corporation extended his institutional experience into the sphere of municipal administration.",
+      'Operating at the intersection of statutory authority, urban regulation and private rights, municipal law presents a distinct set of legal considerations. This engagement added a further institutional perspective to his experience of litigation and public law.',
+    ],
+  },
+  {
+    label: 'March 2024 · Government appointment',
+    title: 'Senior Panel Counsel',
+    org: 'Union of India · Delhi High Court',
+    image: 'tl-4',
+    body: [
+      "The appointment as Senior Panel Counsel for the Union of India marked a significant milestone in Ankit Verma's professional journey, building upon his earlier experience in government representation.",
+      'The representation of the Union brings legal practice into the wider framework of public administration, constitutional principles and statutory responsibilities. This appointment reflects the evolution of his professional responsibilities and forms an important part of his institutional experience.',
+    ],
+  },
+  {
+    label: 'Present day · Independent practice',
+    title: 'Ankit Verma & Associates',
+    org: 'Founding Partner',
+    image: 'tl-5',
+    body: [
+      'Ankit Verma & Associates brings together the different dimensions of a professional journey spanning a decade of legal practice.',
+      'Our experience in government representation and independent litigation informs the character of the practice today. Across matters concerning public authority, personal liberty, civil rights and legal obligations, our approach is guided by an understanding of the circumstances underlying each dispute and the consequences of its resolution.',
+      'As our practice continues to evolve, independence of judgment, depth of understanding and professional responsibility remain central to the work we undertake.',
+    ],
+  },
+];

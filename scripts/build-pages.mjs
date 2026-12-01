@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, practices, pillars, homeFaqs, articles, processSteps } from '../src/content.mjs';
+import { site, practices, pillars, homeFaqs, articles, processSteps, journey } from '../src/content.mjs';
 import { AV, SCALES, WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from '../src/marks.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -577,32 +577,25 @@ ${pageHero({
 <section class="section timeline-section" data-dark>
   <div class="container">
     <div class="section-head center">
-      ${eyebrow('Journey', true)}
-      <h2 data-split>Education &amp; <em>experience</em></h2>
+      ${eyebrow('Our professional journey', true)}
+      <h2 data-split>Early professional <em>years</em></h2>
     </div>
-    <div class="timeline" data-timeline>
-      <span class="timeline-line" data-timeline-line></span>
-      <div class="tl-item" data-reveal>
-        <span class="tl-year">${site.education.year}</span>
-        <h3>${site.education.degree}</h3>
-        <p class="tl-org">${site.education.school}</p>
-        <p>Integrated Bachelor of Arts and Bachelor of Laws, with an academic focus on ${site.education.focus.toLowerCase()}, the foundation for a practice that leans towards criminal and trial work.</p>
-      </div>
-      ${site.experience
+    <div class="journey" data-timeline>
+      <span class="timeline-line" data-timeline-line aria-hidden="true"></span>
+      ${journey
         .map(
-          (e) => `
-      <div class="tl-item" data-reveal>
-        <span class="tl-year">${e.role}</span>
-        <h3>${e.org}</h3>
-        <p>${e.text}</p>
+          (j) => `
+      <div class="j-item">
+        <div class="j-copy" data-reveal>
+          <span class="j-label">${j.label}</span>
+          <h3>${esc(j.title)}</h3>
+          ${j.org ? `<span class="j-org">${esc(j.org)}</span>` : ''}
+          ${j.body.map((t) => `<p>${esc(t)}</p>`).join('')}
+        </div>
+        <div class="j-media img-reveal" data-img-reveal>${img(j.image, '')}</div>
       </div>`
         )
         .join('')}
-      <div class="tl-item" data-reveal>
-        <span class="tl-year">Today</span>
-        <h3>${site.firm}</h3>
-        <p>Independent practice in ${site.city} across criminal, cheque bounce, civil, commercial recovery, insolvency and writ matters.</p>
-      </div>
     </div>
   </div>
 </section>
