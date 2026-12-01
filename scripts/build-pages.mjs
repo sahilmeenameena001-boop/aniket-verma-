@@ -564,7 +564,7 @@ ${pageHero({
     </div>
     <div class="profile-copy">
       ${eyebrow('Founding partner')}
-      <h2 data-split><em>Different dimensions of law. One professional purpose.</em></h2>
+      <h2 data-split>Different dimensions of law. <em>One professional purpose.</em></h2>
       <p data-reveal>Over the past decade, our practice has been shaped by the different circumstances in which individuals and institutions encounter the law. Representing their interests has brought us into legal environments where questions of personal liberty, public responsibility, civil rights and financial obligations carry consequences far beyond the courtroom.</p>
       <p data-reveal>Ankit Verma's appointments as Central Government Pleader before the Delhi High Court and subsequently as Senior Panel Counsel for the Union of India, alongside his professional association with the erstwhile North Delhi Municipal Corporation, have added a significant institutional dimension to our practice. These engagements sit alongside an independent litigation practice spanning the Delhi High Court and Delhi's district judiciary.</p>
       <p data-reveal>Our work encompasses legal disciplines that demand different forms of professional judgment. Criminal proceedings require a careful appreciation of liberty and individual rights; civil and financial disputes call for an understanding of competing obligations and entitlements; family proceedings demand sensitivity to personal circumstances, while public law requires an appreciation of the responsibilities and limitations of statutory authority.</p>
