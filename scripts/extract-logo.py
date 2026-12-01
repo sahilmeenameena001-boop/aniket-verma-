@@ -95,6 +95,23 @@ av_d = to_path(mono, lambda p: (p[0] * s + ox, p[1] * s + oy))
 word_d = to_path(word, lambda p: (p[0] - wb.x0, p[1] - wb.y0))
 word_vb = f'0 0 {fmt(wb.width)} {fmt(wb.height)}'
 
+# 3b) Split the wordmark into individual letters (for staggered text animation).
+#     Subpaths whose horizontal extents overlap belong to the same glyph (e.g. an A and its counter).
+def x_extent(sub):
+    nums = [float(n) for n in re.findall(r'-?\d*\.?\d+', sub)]
+    xs = nums[0::2]
+    return min(xs), max(xs)
+
+
+glyphs = []
+for x0, x1, sub in sorted(((*x_extent('M' + s), 'M' + s) for s in word_d.split('M') if s), key=lambda t: t[0]):
+    if glyphs and x0 <= glyphs[-1][1] + 0.2:
+        g = glyphs[-1]
+        glyphs[-1] = (g[0], max(g[1], x1), g[2] + sub)
+    else:
+        glyphs.append((x0, x1, sub))
+glyph_ds = [g[2] for g in glyphs]
+
 # 4) Full lockup (monogram above wordmark), transparent background
 lx0, ly0 = min(mb.x0, wb.x0) - 4, mb.y0 - 4
 lw, lh = max(mb.x1, wb.x1) - lx0 + 4, wb.y1 - ly0 + 4
@@ -122,6 +139,8 @@ marks.write_text(
     f"export const SCALES = '{scales}';\n"
     f"export const WORDMARK = '{word_d}';\n"
     f"export const WORDMARK_VIEWBOX = '{word_vb}';\n"
+    "// One path per letter of the wordmark, left to right (used for staggered text animation).\n"
+    "export const WORDMARK_GLYPHS = [\n" + ''.join(f"  '{g}',\n" for g in glyph_ds) + "];\n"
 )
 print('monogram bbox', mb, 'wordmark bbox', wb)
-print('AV path chars', len(av_d), 'wordmark chars', len(word_d))
+print('AV path chars', len(av_d), 'wordmark chars', len(word_d), 'glyphs', len(glyph_ds))

@@ -3,13 +3,15 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, practices, pillars, homeFaqs, articles, processSteps } from '../src/content.mjs';
-import { AV, SCALES, WORDMARK, WORDMARK_VIEWBOX } from '../src/marks.js';
+import { AV, SCALES, WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from '../src/marks.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 
-const wordmark = (cls = '') => `<svg class="wordmark ${cls}" viewBox="${WORDMARK_VIEWBOX}" role="img" aria-label="${esc(site.firm)}"><path d="${WORDMARK}"/></svg>`;
+// Official wordmark, one <path> per letter so the name can animate letter by letter.
+const wordmark = (cls = '') =>
+  `<svg class="wordmark ${cls}" viewBox="${WORDMARK_VIEWBOX}" role="img" aria-label="${esc(site.firm)}">${WORDMARK_GLYPHS.map((d) => `<path class="wm-glyph" d="${d}"/>`).join('')}</svg>`;
 const lockup = (cls = '') => `<span class="lockup ${cls}">${mark()}${wordmark()}</span>`;
 
 const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="0 0 52 48" aria-hidden="true"><path class="mark-path" d="${AV}"/></svg>`;
@@ -55,10 +57,7 @@ function header(active) {
   return `
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="brand" href="/" data-logo aria-label="${esc(site.firm)} — home">
-      ${mark()}
-      <span class="brand-text"><strong>${site.name}</strong><small>&amp; Associates · Advocates</small></span>
-    </a>
+    <a class="brand brand-stack" href="/" data-logo aria-label="${esc(site.firm)} — home">${mark()}${wordmark()}</a>
     <nav class="nav" aria-label="Primary"><ul>${links}</ul></nav>
     <a class="btn btn-gold btn-sm magnetic header-cta" href="/contact/"><span>Let's talk</span>${arrow}</a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>

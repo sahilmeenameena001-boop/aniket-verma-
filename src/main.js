@@ -46,8 +46,29 @@ function bindLogoMorph() {
   $$('[data-logo]').forEach((logo) => {
     const path = $('.mark-path', logo);
     if (!path) return;
-    logo.addEventListener('mouseenter', () => gsap.to(path, { morphSVG: SCALES, duration: 0.7, ease: 'power3.inOut', overwrite: true }));
-    logo.addEventListener('mouseleave', () => gsap.to(path, { morphSVG: AV, duration: 0.7, ease: 'power3.inOut', overwrite: true }));
+    const glyphs = $$('.wm-glyph', logo);
+    const gold = '#c9a46b';
+    let ripple;
+    logo.addEventListener('mouseenter', () => {
+      gsap.to(path, { morphSVG: SCALES, duration: 0.7, ease: 'power3.inOut', overwrite: true });
+      if (!glyphs.length || reduced) return;
+      // Letters ripple through one after another and pick up the gold of the mark.
+      if (ripple) ripple.kill();
+      ripple = gsap
+        .timeline()
+        .to(glyphs, { y: -7, scaleY: 1.12, fill: gold, duration: 0.22, ease: 'power2.out', stagger: 0.022 })
+        .to(glyphs, { y: 0, scaleY: 1, duration: 0.6, ease: 'elastic.out(1, 0.45)', stagger: 0.022 }, 0.22);
+    });
+    logo.addEventListener('mouseleave', () => {
+      gsap.to(path, { morphSVG: AV, duration: 0.7, ease: 'power3.inOut', overwrite: true });
+      if (!glyphs.length) return;
+      gsap.to(glyphs, {
+        fill: getComputedStyle(logo).color,
+        duration: 0.35,
+        stagger: { each: 0.015, from: 'end' },
+        onComplete: () => gsap.set(glyphs, { clearProps: 'fill' }),
+      });
+    });
   });
 }
 
@@ -77,7 +98,7 @@ function runLoader() {
       .to(path, { drawSVG: '100%', duration: 1.3, ease: 'power2.inOut' }, 0)
       .to(path, { fillOpacity: 1, duration: 0.5 }, 1.1)
       .to(path, { morphSVG: AV, duration: 0.9, ease: 'expo.inOut' }, 1.6)
-      .from('.loader-name span', { yPercent: 110, duration: 0.8, ease: 'expo.out' }, 1.7)
+      .from('.loader-name .wm-glyph', { autoAlpha: 0, y: 14, duration: 0.6, ease: 'expo.out', stagger: 0.035 }, 1.7)
       .to('.loader-inner', { scale: 0.9, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 2.6)
       .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, 2.9);
   });
@@ -462,6 +483,8 @@ async function boot() {
   toc();
 
   await Promise.all([runLoader(), curtainIn()]);
+  // Header name writes itself in, letter by letter.
+  gsap.from('.site-header .wm-glyph', { autoAlpha: 0, y: 12, duration: 0.7, ease: 'expo.out', stagger: 0.03, delay: 0.1 });
   heroIntro();
   disclaimer();
   ScrollTrigger.refresh();
