@@ -361,7 +361,7 @@ function home() {
     </div>
     <div class="intro-media">
       <div class="img-reveal tall" data-img-reveal>${img('av-meeting', 'Ankit Verma in a meeting', 'img-meeting')}</div>
-      <div class="badge-card" data-reveal><strong>${site.education.degree}</strong><span>${site.education.school}, ${site.education.year}</span></div>
+      <div class="badge-card" data-reveal><strong>Founding Partner</strong><span class="badge-firm">Ankit Verma &amp; Associates</span><span class="badge-note">A decade in legal practice.</span></div>
     </div>
   </div>
 </section>
