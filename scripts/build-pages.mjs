@@ -152,7 +152,7 @@ const chrome = `
 </div>`;
 
 function layout({ title, description, active, body, bodyClass = '', credit = '' }) {
-  return toneSections(titleCaseParagraphs(`<!doctype html>
+  return toneSections(capitaliseLegalNames(`<!doctype html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
@@ -290,32 +290,36 @@ function toneSections(html) {
   });
 }
 
-// ---------- Paragraph title case ----------
-// Client style: every word in a paragraph starts with a capital letter, except short
-// prepositions, articles and conjunctions (unless they start a sentence). Words that
-// already contain a capital or a digit (acronyms, citations, statute names) are left alone.
-const SMALL_WORDS = new Set(
-  'a an the and but or nor for so yet as at by in of off on per to up via vs v with from into onto upon over under than till until within without among about above across after against along around before behind below beneath beside between beyond despite down during except inside near outside since through throughout toward towards unlike'.split(' ')
+// ---------- Capitalised legal names ----------
+// Client style: body text stays in normal sentence case, but names of practice areas, courts
+// and Acts always start with capital letters (e.g. "criminal litigation" -> "Criminal Litigation").
+// Add terms here as needed; longer phrases win over shorter ones.
+const LEGAL_NAMES = [
+  // practice areas
+  'cheque bounce', 'cheque dishonour', 'criminal litigation', 'criminal law', 'criminal justice',
+  'civil litigation', 'civil and miscellaneous litigation', 'civil disputes', 'commercial recovery',
+  'corporate and commercial law', 'commercial law', 'insolvency and company law', 'insolvency and bankruptcy',
+  'company law', 'constitutional law', 'writ and constitutional matters', 'family law', 'public law', 'municipal law',
+  // courts and tribunals
+  'supreme court', 'high court', 'district judiciary', 'district courts', 'district court', 'magistrate courts',
+  'magistrate court', 'chief metropolitan magistrate courts', 'chief metropolitan magistrate', 'appellate tribunals',
+  'appellate tribunal', 'district and sessions judges', 'senior civil judges', 'sessions court',
+  // acts
+  'ni act',
+];
+const SMALL = new Set(['and', 'of', 'the']);
+const canonical = (phrase) =>
+  phrase === 'ni act' ? 'NI Act' : phrase.split(' ').map((w, i) => (i && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+const NAME_RE = new RegExp(
+  String.raw`\b(` + [...LEGAL_NAMES].sort((a, b) => b.length - a.length).map((t) => t.replace(/ /g, String.raw`\s+`)).join('|') + String.raw`)\b`,
+  'gi'
 );
-function titleCaseText(text, state) {
-  return text.replace(/(&[#a-zA-Z0-9]+;)|([A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’]*)|([^A-Za-zÀ-ɏ&]+|&)/g, (m, ent, word, gap) => {
-    if (ent) return ent;
-    if (gap !== undefined) {
-      // A new sentence starts after . ! ? or : (optionally followed by a closing quote/bracket).
-      if (/[.!?:]["”’)]*\s+$/.test(gap)) state.start = true;
-      return gap;
-    }
-    const start = state.start;
-    state.start = false;
-    if (/[A-Z0-9]/.test(word)) return word;
-    if (!start && SMALL_WORDS.has(word.toLowerCase())) return word;
-    return word.charAt(0).toUpperCase() + word.slice(1);
-  });
-}
-function titleCaseParagraphs(html) {
-  return html.replace(/<(p|blockquote)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (all, tag, attrs = '', inner) => {
-    const state = { start: true };
-    const out = inner.split(/(<[^>]+>)/).map((part) => (part.startsWith('<') ? part : titleCaseText(part, state))).join('');
+function capitaliseLegalNames(html) {
+  return html.replace(/<(p|blockquote|li|td)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (all, tag, attrs = '', inner) => {
+    const out = inner
+      .split(/(<[^>]+>)/)
+      .map((part) => (part.startsWith('<') ? part : part.replace(NAME_RE, (m) => canonical(m.toLowerCase().replace(/\s+/g, ' ')))))
+      .join('');
     return `<${tag}${attrs}>${out}</${tag}>`;
   });
 }
