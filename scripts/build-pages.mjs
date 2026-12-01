@@ -563,8 +563,8 @@ ${pageHero({
       </div>
     </div>
     <div class="profile-copy">
-      ${eyebrow('Profile')}
-      <h2 data-split>Cheque bounce. Corporate law. <em>Litigation.</em></h2>
+      ${eyebrow('Founding partner')}
+      <h2 data-split><em>Different dimensions of law. One professional purpose.</em></h2>
       <p data-reveal>${site.name} practises across several key areas: cheque bounce cases under the Negotiable Instruments Act, civil litigation, corporate and commercial law, criminal law, insolvency and bankruptcy under the Insolvency and Bankruptcy Code, and writ and constitutional matters.</p>
       <p data-reveal>The practice covers criminal litigation, civil and miscellaneous litigation, commercial recovery, cheque bounce matters, insolvency and company law, and writ matters. It includes criminal and civil petitions, company and insolvency cases and writ petitions, with appearances before the Supreme Court, the Delhi High Court and the courts below them.</p>
       <p data-reveal>Clients come with very different problems: a business chasing dues, a family facing a criminal complaint, a professional served with a cheque bounce notice, an employee challenging an administrative order. The approach is the same each time. Understand the facts completely, find the strongest legal route and explain it in language the client can act on.</p>
