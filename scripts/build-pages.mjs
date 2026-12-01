@@ -403,7 +403,7 @@ function home() {
       <p data-reveal>A graduate of ${site.education.school} (${site.education.degree}, ${site.education.year}) with a focus on criminal justice, he has represented the North Delhi Municipal Corporation, an experience that brings an insider's view of how public bodies decide and defend their actions.</p>
       <ul class="advocate-facts" data-reveal>
         <li><span>Education</span>${site.education.degree}, ${site.education.year}</li>
-        <li><span>Courts</span>Supreme Court &amp; High Court</li>
+        <li><span>Courts</span><abbr title="Supreme Court &amp; High Court">SC &amp; HC</abbr></li>
         <li><span>Based in</span>${site.city}</li>
       </ul>
       <a class="btn btn-outline-light magnetic" href="/about/" data-reveal><span>Read full profile</span>${arrow}</a>

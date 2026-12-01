@@ -753,3 +753,4 @@ section.tone-b { background: var(--paper-2); }
 .trio { margin-top: clamp(48px, 6vw, 80px); }
 .acc-body-inner a, .form-status a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .form-status a { color: var(--gold-2); }
+.advocate-facts abbr { text-decoration: none; cursor: inherit; }
