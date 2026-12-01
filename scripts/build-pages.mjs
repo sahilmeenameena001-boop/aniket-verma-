@@ -36,7 +36,7 @@ const icons = {
 // ---------- Shared chrome ----------
 const nav = [
   ['Home', '/'],
-  ['About', '/about/'],
+  ['About Us', '/about/'],
   ['Practice Areas', '/practice-areas/'],
   ['Insights', '/insights/'],
   ['Contact', '/contact/'],
@@ -292,7 +292,7 @@ function toneSections(html) {
 // prepositions, articles and conjunctions (unless they start a sentence). Words that
 // already contain a capital or a digit (acronyms, citations, statute names) are left alone.
 const SMALL_WORDS = new Set(
-  'a an the and but or nor for so yet as at by in of off on per to up via vs v with from into onto upon over under than till until within without among about above across after against along around before behind below beneath beside between beyond despite down during except inside near outside past since through throughout toward towards unlike'.split(' ')
+  'a an the and but or nor for so yet as at by in of off on per to up via vs v with from into onto upon over under than till until within without among about above across after against along around before behind below beneath beside between beyond despite down during except inside near outside since through throughout toward towards unlike'.split(' ')
 );
 function titleCaseText(text, state) {
   return text.replace(/(&[#a-zA-Z0-9]+;)|([A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’]*)|([^A-Za-zÀ-ɏ&]+|&)/g, (m, ent, word, gap) => {
@@ -546,11 +546,11 @@ ${contactSection()}`;
 function about() {
   const body = `
 ${pageHero({
-  kicker: 'About',
+  kicker: 'About Us',
   title: `Meet <em>${site.name}</em>`,
-  text: 'An advocate in New Delhi whose practice runs from Magistrate courts to the Supreme Court and High Court, built on preparation, plain speaking and respect for the client\'s time.',
+  text: "Over the past decade, Ankit Verma's engagement with the law has extended from disputes affecting individual rights and liberties to the representation of government and statutory institutions. These different dimensions of legal practice continue to shape his professional perspective and approach to advocacy.",
   image: 'av-office',
-  crumbs: [['Home', '/'], ['About']],
+  crumbs: [['Home', '/'], ['About Us']],
 })}
 
 <section class="section">
@@ -638,7 +638,7 @@ ${pageHero({
 
 ${ctaBand()}`;
   return layout({
-    title: `About ${site.name} | Advocate, New Delhi`,
+    title: `About Us | ${site.firm}`,
     description: `Profile of ${site.name}, advocate in New Delhi: education, experience, courts of practice and working philosophy.`,
     active: '/about/',
     body,
