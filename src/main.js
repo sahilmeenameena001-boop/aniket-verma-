@@ -10,6 +10,7 @@ import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import Lenis from 'lenis';
 import { AV, SCALES } from './marks.js';
+import { site } from './content.mjs';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, DrawSVGPlugin);
 
@@ -424,6 +425,9 @@ function cursor() {
   document.addEventListener('mouseenter', () => gsap.to(c, { autoAlpha: 1 }));
 }
 
+// Uses the same LinkedIn URL as the rest of the site (src/content.mjs → site.linkedin).
+const linkedinLink = () => `<a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`;
+
 function forms() {
   $$('[data-enquiry]').forEach((form) => {
     const status = $('[data-form-status]', form);
@@ -444,10 +448,10 @@ function forms() {
           status.textContent = 'Thank you. Your enquiry has been received and will be read personally.';
           form.reset();
         } catch {
-          status.textContent = 'Something went wrong. Please try again or reach out on LinkedIn.';
+          status.innerHTML = `Something went wrong. Please try again or reach out on ${linkedinLink()}.`;
         }
       } else {
-        status.textContent = 'Thank you. Online enquiries are being set up; in the meantime, please reach out via LinkedIn.';
+        status.innerHTML = `Thank you. Online enquiries are being set up; in the meantime, please reach out via ${linkedinLink()}.`;
       }
       btn.disabled = false;
       gsap.from(status, { y: 10, autoAlpha: 0, duration: 0.5 });

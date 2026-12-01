@@ -2,6 +2,8 @@
 // Facts about the advocate come from inex-ankit-verma-v1.json (verified/inferred blocks only).
 // Explanatory legal content is general information, not claims about specific cases.
 
+const LINKEDIN = 'https://www.linkedin.com/in/ankit-verma-719a4ba5';
+
 export const site = {
   name: 'Ankit Verma',
   firm: 'Ankit Verma & Associates',
@@ -13,7 +15,7 @@ export const site = {
   email: '',
   address: '',
   formEndpoint: '', // e.g. a Formspree / Web3Forms URL
-  linkedin: 'https://www.linkedin.com/in/ankit-verma-719a4ba5',
+  linkedin: LINKEDIN,
   values: ['Clarity', 'Innovation', 'Responsiveness', 'Integrity'],
   forums: ['Supreme Court of India', 'Delhi High Court', 'Saket District Courts', 'Chief Metropolitan Magistrate Courts', 'District & Sessions Courts', 'Appellate Tribunals'],
   education: {
@@ -233,7 +235,7 @@ export const homeFaqs = [
   ['Can a company be taken to insolvency for unpaid dues?', 'Where the default meets the statutory threshold and there is no pre-existing dispute, an application under the Insolvency and Bankruptcy Code may be available. It is not always the right tool, and that is worth discussing first.'],
   ['What is a writ petition and when is it used?', 'A writ petition asks the High Court to correct unlawful action, or inaction, by a public authority. It is used for administrative, service and fundamental rights issues.'],
   ['Is my first conversation confidential?', 'Yes. Communications made for the purpose of seeking legal advice are protected, and every enquiry is treated as strictly confidential.'],
-  ['How do I book a consultation?', 'Use the enquiry form on the contact page or reach out on LinkedIn. Share a short description of the matter and any urgent dates.'],
+  ['How do I book a consultation?', `Use the enquiry form on the contact page or reach out on <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>. Share a short description of the matter and any urgent dates.`],
 ];
 
 export const articles = [
