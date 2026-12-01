@@ -397,10 +397,10 @@ function home() {
       <div class="img-reveal portrait-frame" data-img-reveal>${img('av-robe', 'Ankit Verma in court robes', 'img-robe')}</div>
     </div>
     <div class="advocate-copy">
-      ${eyebrow('The advocate', true)}
+      ${eyebrow('Founding partner', true)}
       <h2 data-split>The mind behind the <em>strategy</em></h2>
-      <p data-reveal>${site.name} practises across criminal litigation, cheque bounce matters under the Negotiable Instruments Act, civil and commercial disputes, insolvency and company law, and writ petitions before the Supreme Court and the Delhi High Court.</p>
-      <p data-reveal>A graduate of ${site.education.school} (${site.education.degree}, ${site.education.year}) with a focus on criminal justice, he has represented the North Delhi Municipal Corporation, an experience that brings an insider's view of how public bodies decide and defend their actions.</p>
+      <p data-reveal>Over the past decade, Ankit Verma's professional journey has encompassed both the representation of public institutions and litigation concerning the rights, liberties and obligations of individuals. His practice before the Delhi High Court and Delhi's district judiciary spans criminal justice, civil disputes, family law and the enforcement of financial obligations.</p>
+      <p data-reveal>His appointments as Central Government Pleader and Senior Panel Counsel for the Union of India, alongside his professional association with the erstwhile North Delhi Municipal Corporation, have brought an institutional dimension to his litigation experience. Together, these different responsibilities inform the professional perspective upon which Ankit Verma &amp; Associates is founded.</p>
       <ul class="advocate-facts" data-reveal>
         <li><span>Education</span>${site.education.degree}, ${site.education.year}</li>
         <li><span>Courts</span><abbr title="Supreme Court &amp; High Court">SC &amp; HC</abbr></li>
