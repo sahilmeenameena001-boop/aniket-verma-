@@ -479,7 +479,7 @@ function home() {
     <div class="services-intro">
       ${eyebrow('Services & practice areas')}
       <h2 data-split>Comprehensive <em>legal</em> solutions</h2>
-      <p data-reveal>Six areas of practice, each with its own procedure, timelines and pitfalls. Open any of them to see what is covered.</p>
+      <p data-reveal>Our practice encompasses legal disciplines in which personal liberties, civil rights, financial interests and the responsibilities of public institutions are at stake.</p>
       <div class="services-hover-img" aria-hidden="true" data-hover-img>${practices.map((p, i) => img(p.image, '', i === 0 ? 'is-active' : '')).join('')}</div>
     </div>
     <div class="accordion accordion-services" data-accordion>

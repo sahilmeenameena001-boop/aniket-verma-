@@ -94,9 +94,9 @@ export const practices = [
     ],
   },
   {
-    slug: 'civil-appellate-litigation',
+    slug: 'civil-litigation',
     n: '03',
-    title: 'Civil & Appellate Litigation',
+    title: 'Civil Litigation',
     tag: 'First Appeals. Contract Disputes.',
     image: 'law-library',
     short: 'Civil and miscellaneous litigation, including first appeals before District and Sessions Judges and Senior Civil Judges.',
@@ -216,7 +216,7 @@ export const pillars = [
     title: 'Civil, Commercial & Recovery',
     text: 'Suits, first appeals and recovery actions that turn contracts and dues into enforceable outcomes.',
     items: ['Civil suits & first appeals', 'Money recovery suits', 'Contract enforcement', 'Injunctions & interim relief', 'Civil revisions', 'Execution of decrees'],
-    href: '/practice-areas/civil-appellate-litigation/',
+    href: '/practice-areas/civil-litigation/',
   },
   {
     n: '03',
