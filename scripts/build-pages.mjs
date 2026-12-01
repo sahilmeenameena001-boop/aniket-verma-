@@ -2,10 +2,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, practices, pillars, homeFaqs, articles, processSteps, journey } from '../src/content.mjs';
+import { site, practices, pillars, homeFaqs, blogMeta, processSteps, journey } from '../src/content.mjs';
+import { loadArticles } from './blog.mjs';
 import { AV, SCALES, WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from '../src/marks.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+// Blog posts from BLOG/*.md, sorted by blogMeta order (first = featured).
+const articles = loadArticles(join(root, 'BLOG'), blogMeta);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 
@@ -225,8 +228,8 @@ const insightCards = (list) =>
       (a) => `
   <a class="insight-card" href="/insights/${a.slug}/" data-reveal>
     <div class="insight-media img-hover">${img(a.image, '')}</div>
-    <div class="insight-meta"><span>§ ${a.tags[2]}</span><span>${a.years}</span></div>
-    <h3>${a.title}</h3>
+    <div class="insight-meta"><span>§ ${a.tags[2]}</span>${a.years ? `<span>${a.years}</span>` : ''}</div>
+    <h3>${esc(a.title)}</h3>
     <p>${a.excerpt}</p>
     <span class="link-line">Read insight ${arrow}</span>
   </a>`
@@ -527,7 +530,7 @@ function home() {
       <div>${eyebrow('Legal insights')}<h2 data-split>From our <em>desk</em></h2></div>
       <a class="link-line" href="/insights/" data-reveal>All insights ${arrow}</a>
     </div>
-    <div class="insight-grid">${insightCards(articles)}</div>
+    <div class="insight-grid">${insightCards(articles.slice(0, 3))}</div>
   </div>
 </section>
 
@@ -699,7 +702,7 @@ ${ctaBand('Not sure which practice fits?', 'Many matters touch more than one are
 
 function practicePage(p) {
   const others = practices.filter((o) => o.slug !== p.slug).slice(0, 3);
-  const related = articles.filter((a) => p.slug === 'cheque-bounce-ni-act' || p.slug === 'criminal-litigation').slice(0, 3);
+  const related = articles.filter((a) => a.areas.includes(p.slug)).slice(0, 3);
   const body = `
 ${pageHero({
   kicker: `Practice area ${p.n}`,
@@ -778,7 +781,7 @@ function insightsIndex() {
 ${pageHero({
   kicker: 'Legal insights',
   title: 'From our <em>desk</em>',
-  text: 'Plain-language notes on the law that comes up most often in practice, starting with the Negotiable Instruments Act.',
+  text: 'Notes on recent judgments in cheque dishonour, insolvency and public law, and what they mean in practice.',
   image: 'constitution',
   crumbs: [['Home', '/'], ['Insights']],
 })}
@@ -787,49 +790,42 @@ ${pageHero({
     <a class="feature-insight" href="/insights/${first.slug}/" data-reveal>
       <div class="feature-media img-hover">${img(first.image, '')}</div>
       <div class="feature-body">
-        <div class="insight-meta"><span>§ ${first.tags[2]}</span><span>${first.years}</span><span>${first.read}</span></div>
-        <h2>${first.title}</h2>
+        <div class="insight-meta"><span>§ ${first.tags[2]}</span>${first.years ? `<span>${first.years}</span>` : ''}<span>${first.read}</span></div>
+        <h2>${esc(first.title)}</h2>
         <p>${first.excerpt}</p>
         <span class="link-line">Read insight ${arrow}</span>
       </div>
     </a>
-    <div class="insight-grid two">${insightCards(rest)}</div>
+    <div class="insight-grid insight-grid-index">${insightCards(rest)}</div>
   </div>
 </section>
 ${ctaBand('Facing a similar issue?')}`;
   return layout({
     title: `Legal Insights | ${site.firm}`,
-    description: 'Articles on cheque bounce law, Section 138, territorial jurisdiction and more.',
+    description: "Articles on cheque dishonour under Section 138, insolvency under the IBC and borrowers' rights.",
     active: '/insights/',
     body,
   });
 }
 
 function articlePage(a) {
-  const others = articles.filter((o) => o.slug !== a.slug);
-  const toc = [...a.sections.map((s) => [s.id, s.h]), ['faqs', 'Frequently Asked Questions'], ['key-takeaways', 'Key Takeaways']];
-  const sec = (s) => {
-    let h = `<section class="art-sec" id="${s.id}"><h2>${s.h}</h2>`;
-    (s.body || []).forEach((p) => (h += `<p>${p}</p>`));
-    if (s.list) {
-      const tag = s.ordered ? 'ol' : 'ul';
-      h += `<${tag} class="art-list">${s.list.map(([b, t]) => `<li><strong>${b}:</strong> ${t}</li>`).join('')}</${tag}>`;
-    }
-    if (s.table) {
-      h += `<div class="table-wrap"><table><thead><tr>${s.table.head.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${s.table.rows
-        .map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`)
-        .join('')}</tbody></table></div>`;
-    }
-    if (s.ratio) h += `<div class="ratio-box"><span>Ratio · Settled precedent</span><p>${s.ratio}</p></div>`;
-    if (s.sub) s.sub.forEach(([t, p]) => (h += `<h3>${t}</h3><p>${p}</p>`));
-    return h + '</section>';
-  };
+  // Keep reading: posts on the same statute first, then the rest.
+  const others = articles
+    .filter((o) => o.slug !== a.slug)
+    .sort((x, y) => (y.tags[1] === a.tags[1]) - (x.tags[1] === a.tags[1]) || x.order - y.order)
+    .slice(0, 3);
+  const toc = [
+    ...a.sections.map((s) => [s.id, s.h]),
+    ...(a.faqs.length ? [['faqs', 'Frequently Asked Questions']] : []),
+    ...(a.takeaways.length ? [['key-takeaways', 'Key Takeaways']] : []),
+  ];
+  const sec = (s) => `<section class="art-sec" id="${s.id}"><h2>${s.h}</h2>${s.html}</section>`;
   const body = `
 <section class="article-hero" data-dark>
   <div class="container article-hero-inner">
     <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><i>/</i><a href="/insights/">Insights</a><i>/</i><span>Article</span></nav>
     <div class="tag-row" data-reveal>${a.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-    <h1 data-split>${a.title}</h1>
+    <h1 data-split>${esc(a.title)}</h1>
     <p class="lead" data-reveal>${a.excerpt}</p>
     <div class="byline" data-reveal>${img('av-face', '')}<div><strong>${site.name}</strong><span>Advocate · ${a.read}</span></div></div>
   </div>
@@ -842,11 +838,12 @@ function articlePage(a) {
       <ol>${toc.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ol>
     </aside>
     <article class="prose">
+      ${a.quote ? `<blockquote class="art-quote">${a.quote}</blockquote>` : ''}
       ${a.sections.map(sec).join('')}
-      <section class="art-sec" id="faqs"><h2>Frequently Asked Questions</h2>${faqList(a.faqs)}</section>
-      <section class="art-sec" id="key-takeaways"><h2>Key Takeaways</h2>
+      ${a.faqs.length ? `<section class="art-sec" id="faqs"><h2>Frequently Asked Questions</h2>${faqList(a.faqs)}</section>` : ''}
+      ${a.takeaways.length ? `<section class="art-sec" id="key-takeaways"><h2>Key Takeaways</h2>
         <div class="takeaways">${a.takeaways.map(([t, d], i) => `<div class="takeaway"><span>0${i + 1}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
-      </section>
+      </section>` : ''}
       <p class="art-note">This article is for general information only and is not legal advice. It reflects the law as understood at the time of writing; check the current position before acting. It is not advertising or solicitation of work, and reading it does not create an advocate–client relationship.</p>
       <a class="link-line" href="/insights/">${arrow} Back to legal insights</a>
     </article>
@@ -855,11 +852,11 @@ function articlePage(a) {
 <section class="section insights">
   <div class="container">
     <div class="section-head split"><div>${eyebrow('Keep reading')}<h2 data-split>More <em>insights</em></h2></div></div>
-    <div class="insight-grid two">${insightCards(others)}</div>
+    <div class="insight-grid">${insightCards(others)}</div>
   </div>
 </section>
 ${ctaBand()}`;
-  return layout({ title: `${a.title} | ${site.name}`, description: a.excerpt, active: '/insights/', body, bodyClass: 'page-article' });
+  return layout({ title: `${a.title} | ${site.name}`, description: a.excerpt.replace(/<[^>]+>/g, ''), active: '/insights/', body, bodyClass: 'page-article' });
 }
 
 function contact() {

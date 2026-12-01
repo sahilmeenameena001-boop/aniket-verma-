@@ -89,7 +89,7 @@ export const practices = [
     bring: ['The cheque (or a copy) and the bank return memo', 'Loan, invoice or agreement behind the cheque', 'Demand notice and postal or courier proof', 'Any reply received or sent', 'Bank statements for the period'],
     faqs: [
       ['How long do I have to send a demand notice?', 'The notice must be sent within thirty days of receiving information from the bank that the cheque was returned unpaid. The drawer then has fifteen days to pay after receiving it.'],
-      ['Is a cheque given as "security" exempt?', 'Not automatically. If a debt has become due when the cheque is presented and it is dishonoured, the Supreme Court has held that Section 138 can apply. See our insight on the security cheque trap.'],
+      ['Is a cheque given as "security" exempt?', 'Not automatically. If a debt has become due when the cheque is presented and it is dishonoured, the Supreme Court has held that Section 138 can apply.'],
       ['Can the case be settled?', 'Yes. Offences under Section 138 are compoundable, and settlement is possible at any stage, subject to the court\'s approval and any costs it imposes.'],
     ],
   },
@@ -238,159 +238,47 @@ export const homeFaqs = [
   ['How do I book a consultation?', `Use the enquiry form on the contact page or reach out on <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>. Share a short description of the matter and any urgent dates.`],
 ];
 
-export const articles = [
-  {
-    slug: 'the-security-cheque-trap',
-    title: 'The "Security Cheque" Trap: Why a Signed Cheque Could Land You in Court',
-    tags: ['Supreme Court of India', 'Negotiable Instruments Act', 'Section 138', 'Settled Law'],
-    years: '2019 · 2021',
+// Blog posts live in BLOG/*.md (from the dashboard) and are read by scripts/blog.mjs.
+// Per-post details the Markdown doesn't carry: tag chips (the third is shown on cards as "§ …"),
+// cover image, related practice areas (slugs) and display order (first = featured).
+export const blogMeta = {
+  'presumption-of-debt-under-section-138-of-the-ni-act': {
+    order: 1,
+    tags: ['Supreme Court of India', 'Negotiable Instruments Act', 'Section 139', 'Presumption of Debt'],
     image: 'chamber-desk',
-    excerpt: 'Handing over a signed, post-dated cheque "only as security" feels like a formality. In law, it can become the foundation of a criminal complaint.',
-    read: '8 min read',
-    sections: [
-      { id: 'executive-summary', h: 'Executive Summary', body: [
-        'Lenders, landlords and suppliers routinely ask for a signed, often undated or blank, cheque "as security". Borrowers sign it believing it can never be presented unless something goes badly wrong.',
-        'The Supreme Court has repeatedly held that the label "security" does not take a cheque outside Section 138 of the Negotiable Instruments Act, 1881. If a legally enforceable debt has become due when the cheque is presented, and the cheque is dishonoured, the drawer can face prosecution.',
-      ]},
-      { id: 'the-statutory-mechanism', h: 'The Statutory Mechanism: Five Gears of Section 138', body: [
-        'An offence under Section 138 is complete only when every one of these steps is satisfied:',
-      ], list: [
-        ['A cheque drawn on an account', 'maintained by the drawer, issued in discharge of a legally enforceable debt or liability.'],
-        ['Presentation within validity', 'the cheque is presented within three months of its date, or within its validity period.'],
-        ['Dishonour', 'it is returned unpaid for insufficiency of funds or because it exceeds the arrangement with the bank.'],
-        ['Demand notice', 'the payee sends a written demand within thirty days of learning of the dishonour.'],
-        ['Failure to pay', 'the drawer does not pay within fifteen days of receiving the notice.'],
-      ], ordered: true },
-      { id: 'presumption', h: 'The Presumption of Liability (Section 139)', body: [
-        'Once the drawer admits the signature, Section 139 presumes that the cheque was received for the discharge of a debt or liability. In Rangappa v. Sri Mohan (2010), the Supreme Court held that this presumption includes the existence of a legally enforceable debt.',
-        'The presumption is rebuttable, and the accused need only raise a probable defence on a preponderance of probabilities. But the burden starts on the drawer, and that changes how these cases are fought.',
-      ]},
-      { id: 'blank-cheque', h: 'Busting the Blank Cheque Defence', body: [
-        'A common defence is that the cheque was handed over blank and filled in later. In Bir Singh v. Mukesh Kumar (2019), the Supreme Court held that a signed blank cheque voluntarily handed over attracts the presumption, even if the details were filled in by someone else, unless the drawer proves it was not issued for a debt.',
-      ]},
-      { id: 'security-defence', h: 'Busting the Security Defence', body: [
-        'In Sampelly Satyanarayana Rao v. Indian Renewable Energy Development Agency (2016), post-dated cheques given towards loan instalments were held to be for a debt that had become due on the dates of the cheques.',
-        'In Sripati Singh v. State of Jharkhand (2021), the Court said in terms that a cheque issued as security is not a worthless piece of paper. If the loan is not repaid by the due date and no other arrangement is made, the cheque "matures" for presentation and Section 138 can follow.',
-        'There is an important limit. Where no debt existed when the cheque was given, for example an advance for goods under a purchase order that was later cancelled, as in Indus Airways v. Magnum Aviation (2014), liability under Section 138 may not arise. The facts make the difference.',
-      ]},
-      { id: 'evolution', h: 'Jurisprudential Evolution', table: {
-        head: ['Year', 'Case', 'Court', 'Principle'],
-        rows: [
-          ['2010', 'Rangappa v. Sri Mohan', 'Supreme Court', 'Presumption under Section 139 includes a legally enforceable debt'],
-          ['2014', 'Indus Airways v. Magnum Aviation', 'Supreme Court', 'No liability where no debt existed when the cheque was given'],
-          ['2019', 'Bir Singh v. Mukesh Kumar', 'Supreme Court', 'A signed blank cheque voluntarily given attracts the presumption'],
-          ['2021', 'Sripati Singh v. State of Jharkhand', 'Supreme Court', 'A security cheque matures for presentation once the debt is due'],
-        ],
-      }},
-      { id: 'ratio', h: 'Ratio Decidendi', ratio: 'A cheque labelled "security" is enforceable under Section 138 if, on the date of presentation, a legally enforceable debt has crystallised and remains unpaid. The label describes the purpose of issue, not immunity from prosecution.' },
-      { id: 'impact', h: 'Impact on Commerce & Litigation', sub: [
-        ['For creditors and lenders', 'Keep a clear written record of the loan or supply, the due dates and the terms on which the security cheque may be presented. Present it only when the debt is due.'],
-        ['For borrowers and buyers', 'Avoid handing over blank signed cheques. If you must give security, record in writing what it secures and when it may be used, and ask for it back once the obligation ends.'],
-      ]},
-    ],
-    faqs: [
-      ['Can I ask the bank to stop payment on a security cheque?', 'A stop payment instruction does not by itself avoid Section 138. See our insight on the stop payment myth.'],
-      ['What punishment does Section 138 carry?', 'Imprisonment of up to two years, a fine of up to twice the cheque amount, or both. Courts frequently direct compensation to the payee.'],
-      ['Can I defend myself if the debt was already repaid?', 'Yes. Proof that the liability had been discharged before presentation is a recognised way to rebut the presumption.'],
-      ['Is the case compoundable?', 'Yes. Section 138 offences can be settled and compounded, subject to the court\'s approval.'],
-    ],
-    takeaways: [
-      ['Labels do not protect', 'A "security" cheque can found a criminal complaint once the debt is due.'],
-      ['Blank is not safe', 'Signing a blank cheque and handing it over attracts the statutory presumption.'],
-      ['Records decide cases', 'Written terms on why the cheque was given are the best defence and the best evidence.'],
-      ['Act within time', 'Notice and reply deadlines are strict for both sides.'],
-    ],
+    areas: ['cheque-bounce-ni-act', 'criminal-litigation'],
   },
-  {
-    slug: 'the-stop-payment-myth',
-    title: 'The "Stop Payment" Myth: Why Calling Your Bank Won\'t Keep You Out of Court',
-    tags: ['Supreme Court of India', 'Negotiable Instruments Act', 'Section 138', 'Criminal Liability'],
-    years: '1998 · 1999',
+  'supreme-court-reinforces-presumptions-in-cheque-dishonour-cases': {
+    order: 2,
+    tags: ['Supreme Court of India', 'Negotiable Instruments Act', 'Section 139', 'Burden of Proof'],
     image: 'gavel-hand',
-    excerpt: 'Telling the bank to stop payment, or closing the account before the cheque is presented, is a familiar tactic. The Supreme Court closed that door decades ago.',
-    read: '6 min read',
-    sections: [
-      { id: 'executive-summary', h: 'Executive Summary', body: [
-        'Section 138 speaks of a cheque returned for "insufficiency of funds" or because it "exceeds the amount arranged". Drawers once argued that a cheque returned for "payment stopped by drawer" or "account closed" fell outside those words.',
-        'The Supreme Court rejected the argument. Dishonour caused by the drawer\'s own instruction or conduct can attract Section 138 just as surely as an empty account.',
-      ]},
-      { id: 'technicality', h: 'The Insufficient Funds Technicality', body: [
-        'In Electronics Trade & Technology Development Corporation v. Indian Technologists & Engineers (1996), a two-judge bench took a narrow reading and held that a stop payment instruction did not attract Section 138. For a short period, the "stop payment" route looked like a shield.',
-      ]},
-      { id: 'modi-cements', h: 'Busting the Myth: Modi Cements', body: [
-        'In Modi Cements Ltd. v. Kuchil Kumar Nandi (1998), a three-judge bench overruled that view. Once a cheque is issued, the drawer cannot escape liability merely by countermanding it. The presumption under Section 139 continues to operate, and the drawer must rebut it.',
-        'Later decisions, including MMTC Ltd. v. Medchl Chemicals & Pharma (2002), recognised a narrow defence: the drawer may show that there were sufficient funds in the account and that payment was stopped for a genuine reason, such as there being no debt at all. That is a matter of proof at trial, not a technicality.',
-      ]},
-      { id: 'account-closed', h: 'Account Closed = Dishonour', body: [
-        'In NEPC Micon Ltd. v. Magma Leasing Ltd. (1999), the Supreme Court held that a cheque returned with the remark "account closed" is a species of insufficiency of funds. Closing the account is, if anything, a stronger indication that the drawer never intended the cheque to be honoured.',
-        'In Laxmi Dyechem v. State of Gujarat (2012), the Court extended the reasoning to returns for reasons such as a signature mismatch, where the drawer\'s act causes the dishonour.',
-      ]},
-      { id: 'ratio', h: 'Ratio Decidendi', ratio: 'Dishonour of a cheque because the drawer stopped payment or closed the account attracts Section 138. The drawer may still rebut the presumption of debt, but cannot avoid the offence by the manner of dishonour alone.' },
-    ],
-    faqs: [
-      ['Is it ever lawful to stop payment?', 'Yes, a drawer may instruct the bank to stop payment. But if the cheque was given for a debt that is due, doing so does not avoid Section 138.'],
-      ['What if I genuinely owed nothing?', 'Then the defence is on the merits: show, on a preponderance of probabilities, that no legally enforceable debt existed.'],
-      ['Does closing the account help?', 'No. "Account closed" has been treated as dishonour for insufficiency of funds.'],
-    ],
-    takeaways: [
-      ['Stop payment is not a shield', 'The reason recorded by the bank does not decide liability.'],
-      ['Account closure counts', 'It is treated as insufficiency of funds.'],
-      ['Merits matter', 'A real defence lies in disproving the debt, not in the bank memo.'],
-    ],
+    areas: ['cheque-bounce-ni-act', 'criminal-litigation'],
   },
-  {
-    slug: 'the-jurisdiction-carousel',
-    title: 'The Jurisdiction Carousel: Where Do You File a Bounced Cheque Case?',
-    tags: ['Statutory Amendment', 'Negotiable Instruments Act', 'Section 142(2)', 'Territorial Jurisdiction'],
-    years: '2014 · 2015',
+  'understanding-limitation-extensions-for-section-138-ni-act-notices': {
+    order: 3,
+    tags: ['Delhi High Court', 'Negotiable Instruments Act', 'Section 138', 'Limitation'],
+    image: 'gavel-spotlight',
+    areas: ['cheque-bounce-ni-act', 'criminal-litigation'],
+  },
+  'examining-borrowers-rights-against-aggressive-bank-recovery-tactics': {
+    order: 4,
+    tags: ['Andhra Pradesh High Court', 'Constitution of India', 'Article 226', 'RBI Guidelines'],
+    image: 'law-library',
+    areas: ['writ-constitutional', 'commercial-recovery', 'civil-litigation'],
+  },
+  'supreme-court-s-guide-on-ibc-supremacy-over-state-laws': {
+    order: 5,
+    tags: ['Supreme Court of India', 'Insolvency and Bankruptcy Code', 'Section 238', 'Non-Obstante Clause'],
+    image: 'scales-desk',
+    areas: ['insolvency-company-law', 'commercial-recovery'],
+  },
+  'the-constitutional-validity-of-the-ibc-insights-from-swiss-ribbons-case': {
+    order: 6,
+    tags: ['Supreme Court of India', 'Insolvency and Bankruptcy Code', 'Article 14', 'Constitutional Validity'],
     image: 'constitution',
-    excerpt: 'Filing a cheque bounce complaint in the wrong city can cost years. Here is how the law on territorial jurisdiction moved, and where it settled.',
-    read: '7 min read',
-    sections: [
-      { id: 'executive-summary', h: 'Executive Summary', body: [
-        'For fifteen years, payees could choose from several courts in which to file a Section 138 complaint. A 2014 Supreme Court judgment narrowed that sharply. Within a year, Parliament amended the Act and settled the rule that applies today.',
-      ]},
-      { id: 'forum-shopping', h: 'The Era of Forum Shopping', body: [
-        'In K. Bhaskaran v. Sankaran Vaidhyan Balan (1999), the Supreme Court identified five acts making up the offence: drawing the cheque, presenting it, its return unpaid, the demand notice and the failure to pay. A complaint could be filed wherever any one of them occurred.',
-        'Payees used this to file in distant cities, for instance by sending the notice from a convenient place. In Harman Electronics v. National Panasonic (2009), the Court held that merely sending a notice from a place does not create jurisdiction there.',
-      ]},
-      { id: 'reversal', h: 'The 2014 Supreme Court Reversal', body: [
-        'In Dashrath Rupsingh Rathod v. State of Maharashtra (2014), a three-judge bench held that the offence is committed where the cheque is dishonoured by the drawee bank. Only the court within whose jurisdiction the drawer\'s bank branch is located could try the complaint. Pending cases across the country had to be returned and refiled.',
-      ]},
-      { id: 'amendment', h: 'The 2015 Legislative Fix', body: [
-        'Parliament responded with the Negotiable Instruments (Amendment) Act, 2015, effective from 15 June 2015. The new Section 142(2) provides:',
-      ], list: [
-        ['Cheque delivered for collection through an account', 'the complaint lies where the branch of the bank at which the payee maintains the account is situated.'],
-        ['Cheque presented otherwise', 'the complaint lies where the branch of the drawee bank at which the drawer maintains the account is situated.'],
-        ['Multiple cheques', 'Section 142A brings later complaints against the same drawer to the court where the first case is pending.'],
-      ]},
-      { id: 'current-rule', h: 'The Current Rule', body: [
-        'In Bridgestone India v. Inderpal Singh (2016), the Supreme Court confirmed that the amended Section 142(2) governs, including for pending cases. For an account payee cheque, the complaint is filed where the payee\'s home branch is located, and a cheque deposited at any branch is deemed delivered to that home branch.',
-      ]},
-      { id: 'evolution', h: 'Timeline at a Glance', table: {
-        head: ['Year', 'Development', 'Effect'],
-        rows: [
-          ['1999', 'K. Bhaskaran', 'Any of five places could have jurisdiction'],
-          ['2009', 'Harman Electronics', 'Place of sending notice alone not enough'],
-          ['2014', 'Dashrath Rupsingh Rathod', 'Only the drawee bank\'s location'],
-          ['2015', 'NI (Amendment) Act', 'Payee\'s home branch for cheques collected through an account'],
-          ['2016', 'Bridgestone India', 'Amendment applies to pending cases'],
-        ],
-      }},
-      { id: 'ratio', h: 'Ratio Decidendi', ratio: 'For an account payee cheque delivered for collection, the court where the payee\'s home branch is located has jurisdiction under Section 142(2)(a), as amended in 2015.' },
-    ],
-    faqs: [
-      ['I live in Delhi but my account is in another city. Where do I file?', 'Generally where the branch maintaining your account is located, not where you live or deposited the cheque.'],
-      ['Can the accused seek transfer of the case?', 'Transfer can be sought in appropriate cases, but the statutory rule now favours the payee\'s home branch.'],
-      ['What about older cases?', 'The amendment was applied to pending cases, and complaints were transferred accordingly.'],
-    ],
-    takeaways: [
-      ['Check the home branch', 'Jurisdiction follows the payee\'s account branch for collected cheques.'],
-      ['Notice location is irrelevant', 'Sending a notice from a city does not create jurisdiction there.'],
-      ['Club related cheques', 'Section 142A keeps complaints against the same drawer together.'],
-    ],
+    areas: ['insolvency-company-law', 'writ-constitutional'],
   },
-];
+};
 
 export const processSteps = [
   ['01', 'Filing & Registration', 'The matter is assessed, drafted and filed, with limitation and the right court checked at the outset.'],
