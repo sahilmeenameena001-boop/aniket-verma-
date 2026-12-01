@@ -762,3 +762,8 @@ section.tone-b { background: var(--paper-2); }
 .img-meeting { object-position: 40% 30%; }
 .page-hero-img[src*="av-office"] { object-position: 70% 40%; }
 .portrait-frame img { filter: none; }
+
+/* Advocate facts: equal gaps between the three items */
+.advocate-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 32px; }
+.advocate-facts li { padding-right: 0; }
+@media (max-width: 640px) { .advocate-facts { flex-direction: column; gap: 0; } }
