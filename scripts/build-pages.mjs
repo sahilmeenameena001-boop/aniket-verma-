@@ -73,7 +73,7 @@ function header(active) {
 const contactLines = () =>
   [
     site.address && `<li>${icons.pin}<span>${esc(site.address)}</span></li>`,
-    !site.address && `<li>${icons.pin}<span>${site.city} · Delhi High Court &amp; Saket District Courts</span></li>`,
+    !site.address && `<li>${icons.pin}<span>${site.city} · Supreme Court &amp; High Court</span></li>`,
     site.phone && `<li>${icons.phone}<a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a></li>`,
     site.email && `<li>${icons.mail}<a href="mailto:${site.email}">${esc(site.email)}</a></li>`,
     `<li>${icons.linkedin}<a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn profile</a></li>`,
@@ -307,7 +307,7 @@ function home() {
     <div class="hero-copy">
       <p class="hero-kicker" data-hero-item><span class="dot"></span>Advocacy · Public Law · Disputes</p>
       <h1 class="hero-title" data-hero-title>The exercise of <em>authority.</em> The protection of <em>rights.</em></h1>
-      <p class="hero-lead" data-hero-item>Our practice brings together government representation and independent litigation, addressing questions of public authority, personal liberty, civil rights and legal responsibility before the Delhi High Court and Delhi's district judiciary.</p>
+      <p class="hero-lead" data-hero-item>Our practice brings together government representation and independent litigation, addressing questions of public authority, personal liberty, civil rights and legal responsibility before the Supreme Court, the Delhi High Court and Delhi's district judiciary.</p>
       <div class="hero-actions" data-hero-item>
         <a class="hero-discover" href="/practice-areas/"><span>Discover our practice</span>${arrowUp}</a>
       </div>
@@ -322,7 +322,7 @@ function home() {
         ${mark('seal-mark')}
       </div>
     </div>
-    <div class="hero-foot" data-hero-item><span>New Delhi · High Court &amp; District Judiciary</span></div>
+    <div class="hero-foot" data-hero-item><span>New Delhi · Supreme Court &amp; High Court</span></div>
   </div>
   <a class="scroll-cue" href="#intro" aria-label="Scroll to content"><span></span></a>
 </section>
@@ -339,11 +339,6 @@ function home() {
       ${eyebrow('The practice')}
       <h2 data-split>Rigour in the courtroom. <em>Clarity</em> outside it.</h2>
       <blockquote data-reveal>“Every client deserves to understand where their matter stands, what the law allows and what happens next. Good advocacy begins with that clarity and ends with a result you can rely on.”</blockquote>
-      <div class="stats" data-reveal>
-        <div class="stat"><strong data-count="6">0</strong><span>Practice areas</span></div>
-        <div class="stat"><strong data-count="5">0</strong><span>Forums of practice</span></div>
-        <div class="stat"><strong data-count="2014" data-plain>0</strong><span>B.A. LL.B. graduate</span></div>
-      </div>
     </div>
     <div class="intro-media">
       <div class="img-reveal tall" data-img-reveal>${img('law-library', 'Shelves of Indian law reports and codes')}</div>
@@ -385,11 +380,11 @@ function home() {
     <div class="advocate-copy">
       ${eyebrow('The advocate', true)}
       <h2 data-split>The mind behind the <em>strategy</em></h2>
-      <p data-reveal>${site.name} practises across criminal litigation, cheque bounce matters under the Negotiable Instruments Act, civil and commercial disputes, insolvency and company law, and writ petitions before the Delhi High Court.</p>
+      <p data-reveal>${site.name} practises across criminal litigation, cheque bounce matters under the Negotiable Instruments Act, civil and commercial disputes, insolvency and company law, and writ petitions before the Supreme Court and the Delhi High Court.</p>
       <p data-reveal>A graduate of ${site.education.school} (${site.education.degree}, ${site.education.year}) with a focus on criminal justice, he has represented the North Delhi Municipal Corporation, an experience that brings an insider's view of how public bodies decide and defend their actions.</p>
       <ul class="advocate-facts" data-reveal>
         <li><span>Education</span>${site.education.degree}, ${site.education.year}</li>
-        <li><span>Primary forum</span>Delhi High Court</li>
+        <li><span>Courts</span>Supreme Court &amp; High Court</li>
         <li><span>Based in</span>${site.city}</li>
       </ul>
       <a class="btn btn-outline-light magnetic" href="/about/" data-reveal><span>Read full profile</span>${arrow}</a>
@@ -422,7 +417,7 @@ function home() {
     </div>
     <div class="why-media">
       <div class="img-reveal tall" data-img-reveal>${img('constitution', 'The Constitution of India')}</div>
-      <div class="why-badge" data-reveal><strong>HC</strong><span>Delhi High Court practice</span></div>
+      <div class="why-badge" data-reveal><strong>SC</strong><span>Supreme Court &amp; High Court</span></div>
     </div>
   </div>
 </section>
@@ -435,8 +430,8 @@ function home() {
     <div>
       ${eyebrow('About the chambers')}
       <h2 data-split>We don't just practise law; we <em>engineer</em> solutions.</h2>
-      <p data-reveal>A legal problem rarely arrives in one neat category. A bounced cheque can be a criminal case, a recovery suit and an insolvency lever all at once. The chambers look at the whole picture before choosing the forum and the remedy.</p>
-      <p data-reveal>The practice spans the Saket District Courts, Magistrate courts, the Delhi High Court and appellate tribunals, for businesses, professionals and individuals alike.</p>
+      <p data-reveal>A legal problem rarely arrives in one neat category. A bounced cheque can be a criminal case, a recovery suit and an insolvency lever all at once. The chambers look at the whole picture before choosing the court and the remedy.</p>
+      <p data-reveal>The practice spans the Supreme Court and the Delhi High Court, along with the Saket District Courts, Magistrate courts and appellate tribunals, for businesses, professionals and individuals alike.</p>
       <div class="mvp">
         <div data-reveal><span>The mission</span><p>Deliver clear, well-researched advocacy that protects every client's rights and interests.</p></div>
         <div data-reveal><span>The vision</span><p>To be the chambers clients trust first when the stakes are high and time is short.</p></div>
@@ -487,7 +482,7 @@ function home() {
   <div class="container trio">
     ${[
       ['Speed', 'Rapid response on notices, bail and urgent applications.'],
-      ['Strategy', 'Forum and remedy chosen for the outcome you need, not habit.'],
+      ['Strategy', 'Court and remedy chosen for the outcome you need, not habit.'],
       ['Secrecy', 'Absolute advocate–client confidentiality on every matter.'],
     ]
       .map(([t, d]) => `<div class="trio-item" data-reveal><h4>${t}</h4><p>${d}</p></div>`)
@@ -520,7 +515,7 @@ function home() {
 ${contactSection()}`;
   return layout({
     title: `${site.name} | Advocate, New Delhi | ${site.firm}`,
-    description: `${site.firm}: criminal, cheque bounce (NI Act), civil, commercial recovery, insolvency and writ matters before the Delhi High Court and Delhi courts.`,
+    description: `${site.firm}: criminal, cheque bounce (NI Act), civil, commercial recovery, insolvency and writ matters before the Supreme Court, the Delhi High Court and Delhi courts.`,
     active: '/',
     body,
     bodyClass: 'page-home',
@@ -534,7 +529,7 @@ function about() {
 ${pageHero({
   kicker: 'About',
   title: `Meet <em>${site.name}</em>`,
-  text: 'An advocate in New Delhi whose practice runs from Magistrate courts to the Delhi High Court, built on preparation, plain speaking and respect for the client\'s time.',
+  text: 'An advocate in New Delhi whose practice runs from Magistrate courts to the Supreme Court and High Court, built on preparation, plain speaking and respect for the client\'s time.',
   image: 'law-library',
   crumbs: [['Home', '/'], ['About']],
 })}
@@ -552,7 +547,7 @@ ${pageHero({
       ${eyebrow('Profile')}
       <h2 data-split>Cheque bounce. Corporate law. <em>Litigation.</em></h2>
       <p data-reveal>${site.name} practises across several key areas: cheque bounce cases under the Negotiable Instruments Act, civil litigation, corporate and commercial law, criminal law, insolvency and bankruptcy under the Insolvency and Bankruptcy Code, and writ and constitutional matters.</p>
-      <p data-reveal>The practice covers criminal litigation, civil and miscellaneous litigation, commercial recovery, cheque bounce matters, insolvency and company law, and writ matters. It includes criminal and civil petitions, company and insolvency cases and writ petitions, with appearances primarily before the Delhi High Court and the courts below it.</p>
+      <p data-reveal>The practice covers criminal litigation, civil and miscellaneous litigation, commercial recovery, cheque bounce matters, insolvency and company law, and writ matters. It includes criminal and civil petitions, company and insolvency cases and writ petitions, with appearances before the Supreme Court, the Delhi High Court and the courts below them.</p>
       <p data-reveal>Clients come with very different problems: a business chasing dues, a family facing a criminal complaint, a professional served with a cheque bounce notice, an employee challenging an administrative order. The approach is the same each time. Understand the facts completely, find the strongest legal route and explain it in language the client can act on.</p>
       <div class="value-chips" data-reveal>${site.values.map((v) => `<span>${v}</span>`).join('')}</div>
     </div>
@@ -596,8 +591,8 @@ ${pageHero({
   <div class="container forums-grid">
     <div>
       ${eyebrow('Where we appear')}
-      <h2 data-split>Courts &amp; <em>forums</em></h2>
-      <p class="muted" data-reveal>Matters move through several tiers. Knowing each forum's practice, from listing to the way a bench prefers arguments, matters as much as knowing the law.</p>
+      <h2 data-split>Supreme Court &amp; <em>High Court</em></h2>
+      <p class="muted" data-reveal>Matters move through several tiers. Knowing each court's practice, from listing to the way a bench prefers arguments, matters as much as knowing the law.</p>
     </div>
     <ol class="forum-list">${site.forums.map((f, i) => `<li data-reveal><span>0${i + 1}</span>${f}</li>`).join('')}</ol>
   </div>
@@ -612,7 +607,7 @@ ${pageHero({
     <div class="phil-grid">
       ${[
         ['Read everything', 'The answer is often in a document nobody looked at twice: a date on a bank memo, a clause in an agreement, a line in an FIR.'],
-        ['Choose the forum deliberately', 'Criminal complaint, civil suit, insolvency petition or writ: the right remedy saves years.'],
+        ['Choose the court deliberately', 'Criminal complaint, civil suit, insolvency petition or writ: the right remedy saves years.'],
         ['Explain, then advise', 'Clients get the reasoning, not just the conclusion, so every decision is an informed one.'],
         ['Prepare for the bench', 'Short written notes, a clean compilation and precise arguments that respect the court\'s time.'],
       ]
@@ -636,7 +631,7 @@ function practiceIndex() {
 ${pageHero({
   kicker: 'Practice areas',
   title: 'Six practices. <em>One</em> standard.',
-  text: 'From a Magistrate court complaint to a writ before the Delhi High Court, every matter gets the same depth of preparation.',
+  text: 'From a Magistrate court complaint to the Supreme Court and High Court, every matter gets the same depth of preparation.',
   image: 'scales-desk',
   crumbs: [['Home', '/'], ['Practice Areas']],
 })}
@@ -734,7 +729,7 @@ ${pageHero({
 <section class="section">
   <div class="container trio trio-cards">
     ${[
-      ['Courtroom reach', 'Representation from Magistrate and District courts to the Delhi High Court and appellate tribunals.'],
+      ['Courtroom reach', 'Representation from Magistrate and District courts to the Supreme Court, the Delhi High Court and appellate tribunals.'],
       ['Integrated strategy', 'Criminal, civil and insolvency routes weighed together, so the remedy fits the goal.'],
       ['Client-centred advocacy', 'Strategy shaped around your personal and business stakes, not just the legal issue.'],
     ]

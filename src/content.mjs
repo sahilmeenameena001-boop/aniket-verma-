@@ -15,7 +15,7 @@ export const site = {
   formEndpoint: '', // e.g. a Formspree / Web3Forms URL
   linkedin: 'https://www.linkedin.com/in/ankit-verma-719a4ba5',
   values: ['Clarity', 'Innovation', 'Responsiveness', 'Integrity'],
-  forums: ['Delhi High Court', 'Saket District Courts', 'Chief Metropolitan Magistrate Courts', 'District & Sessions Courts', 'Appellate Tribunals'],
+  forums: ['Supreme Court of India', 'Delhi High Court', 'Saket District Courts', 'Chief Metropolitan Magistrate Courts', 'District & Sessions Courts', 'Appellate Tribunals'],
   education: {
     degree: 'B.A. LL.B.',
     school: 'Chaudhary Charan Singh University',
@@ -105,7 +105,7 @@ export const practices = [
     covers: ['Civil suits & written statements', 'First appeals', 'Civil revisions', 'Miscellaneous petitions in the High Court', 'Injunctions & interim relief', 'Limitation & maintainability issues'],
     statutes: ['Code of Civil Procedure, 1908', 'Limitation Act, 1963', 'Indian Contract Act, 1872', 'Specific Relief Act, 1963'],
     steps: [
-      ['Assessment', 'Reviewing documents, limitation and the correct forum before anything is filed.'],
+      ['Assessment', 'Reviewing documents, limitation and the correct court before anything is filed.'],
       ['Pleadings', 'Drafting a plaint, written statement or appeal memo that frames the dispute on your terms.'],
       ['Interim relief', 'Seeking or opposing injunctions and other urgent orders where needed.'],
       ['Evidence & arguments', 'Managing evidence, witnesses and final arguments.'],
@@ -226,7 +226,7 @@ export const pillars = [
 ];
 
 export const homeFaqs = [
-  ['Which courts does Ankit Verma appear before?', 'The practice covers the Delhi High Court, the Saket District Courts, Chief Metropolitan Magistrate courts, District and Sessions courts and appellate tribunals in insolvency matters.'],
+  ['Which courts does Ankit Verma appear before?', 'The practice covers the Supreme Court of India, the Delhi High Court, the Saket District Courts, Chief Metropolitan Magistrate courts, District and Sessions courts and appellate tribunals in insolvency matters.'],
   ['I received a cheque bounce notice. What should I do first?', 'Do not ignore it. You have fifteen days from receipt to pay or respond. Keep the notice and envelope, gather the records of the transaction and seek advice on whether a defence exists.'],
   ['Can you help with anticipatory bail?', 'Yes. Anticipatory bail applications are part of the criminal practice. Bring any FIR, complaint or police notice so the risk can be assessed quickly.'],
   ['Do you handle recovery of business dues?', 'Yes. Recovery suits, legal notices and execution proceedings for unpaid invoices and contractual dues form a core part of the practice.'],
@@ -391,7 +391,7 @@ export const articles = [
 ];
 
 export const processSteps = [
-  ['01', 'Filing & Registration', 'The matter is assessed, drafted and filed, with limitation and forum checked at the outset.'],
+  ['01', 'Filing & Registration', 'The matter is assessed, drafted and filed, with limitation and the right court checked at the outset.'],
   ['02', 'Notice', 'The court issues notice to the State, complainant or respondents, and interim relief is sought where urgent.'],
   ['03', 'Pleadings', 'Replies, counter-affidavits and status reports build the record on which the case will turn.'],
   ['04', 'Arguments', 'The matter is argued on facts and law, supported by precedent and the documents on file.'],
