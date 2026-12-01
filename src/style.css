@@ -754,3 +754,11 @@ section.tone-b { background: var(--paper-2); }
 .acc-body-inner a, .form-status a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .form-status a { color: var(--gold-2); }
 .advocate-facts abbr { text-decoration: none; cursor: inherit; }
+
+/* New portrait crops */
+.img-robe { object-position: 50% 30%; }
+.img-railing { object-position: 50% 20%; }
+.img-office { object-position: 68% 50%; }
+.img-meeting { object-position: 40% 30%; }
+.page-hero-img[src*="av-office"] { object-position: 70% 40%; }
+.portrait-frame img { filter: none; }

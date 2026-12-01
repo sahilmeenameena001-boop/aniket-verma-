@@ -159,7 +159,7 @@ function layout({ title, description, active, body, bodyClass = '', credit = '' 
 <meta name="theme-color" content="#14161a">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="/images/ankit-verma.jpg">
+<meta property="og:image" content="/images/av-robe.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>(function(d,s){d.classList.add('js');try{if(!s.getItem('av-loaded'))d.classList.add('first-visit');if(s.getItem('av-transition'))d.classList.add('transitioning');}catch(e){}})(document.documentElement,sessionStorage)</script>
 <script type="module" src="/src/main.js"></script>
@@ -360,7 +360,7 @@ function home() {
       <blockquote data-reveal>“Every client deserves to understand where their matter stands, what the law allows and what happens next. Good advocacy begins with that clarity and ends with a result you can rely on.”</blockquote>
     </div>
     <div class="intro-media">
-      <div class="img-reveal tall" data-img-reveal>${img('law-library', 'Shelves of Indian law reports and codes')}</div>
+      <div class="img-reveal tall" data-img-reveal>${img('av-meeting', 'Ankit Verma in a meeting', 'img-meeting')}</div>
       <div class="badge-card" data-reveal><strong>${site.education.degree}</strong><span>${site.education.school}, ${site.education.year}</span></div>
     </div>
   </div>
@@ -394,7 +394,7 @@ function home() {
 <section class="section advocate" data-dark>
   <div class="container advocate-grid">
     <div class="advocate-portrait">
-      <div class="img-reveal portrait-frame" data-img-reveal>${img('ankit-verma', 'Portrait of Ankit Verma')}</div>
+      <div class="img-reveal portrait-frame" data-img-reveal>${img('av-robe', 'Ankit Verma in court robes', 'img-robe')}</div>
     </div>
     <div class="advocate-copy">
       ${eyebrow('The advocate', true)}
@@ -444,7 +444,7 @@ function home() {
 <section class="section about-band" id="about-us">
   <div class="container about-grid">
     <div class="about-media">
-      <div class="img-reveal" data-img-reveal>${img('gavel-hand', 'A gavel in a courtroom')}</div>
+      <div class="img-reveal" data-img-reveal>${img('av-office', 'Ankit Verma at his chamber desk', 'img-office')}</div>
     </div>
     <div>
       ${eyebrow('About the chambers')}
@@ -549,14 +549,14 @@ ${pageHero({
   kicker: 'About',
   title: `Meet <em>${site.name}</em>`,
   text: 'An advocate in New Delhi whose practice runs from Magistrate courts to the Supreme Court and High Court, built on preparation, plain speaking and respect for the client\'s time.',
-  image: 'law-library',
+  image: 'av-office',
   crumbs: [['Home', '/'], ['About']],
 })}
 
 <section class="section">
   <div class="container profile-grid">
     <div class="profile-photo">
-      <div class="img-reveal portrait-frame" data-img-reveal>${img('ankit-verma', 'Portrait of Ankit Verma')}</div>
+      <div class="img-reveal portrait-frame" data-img-reveal>${img('av-railing', 'Portrait of Ankit Verma', 'img-railing')}</div>
       <div class="profile-card" data-reveal>
         <strong>${site.name}</strong><span>Advocate · ${site.city}</span>
         <a href="${site.linkedin}" target="_blank" rel="noopener">${icons.linkedin} LinkedIn</a>
@@ -837,7 +837,7 @@ function articlePage(a) {
     <div class="tag-row" data-reveal>${a.tags.map((t) => `<span>${t}</span>`).join('')}</div>
     <h1 data-split>${a.title}</h1>
     <p class="lead" data-reveal>${a.excerpt}</p>
-    <div class="byline" data-reveal>${img('ankit-verma', '')}<div><strong>${site.name}</strong><span>Advocate · ${a.read}</span></div></div>
+    <div class="byline" data-reveal>${img('av-face', '')}<div><strong>${site.name}</strong><span>Advocate · ${a.read}</span></div></div>
   </div>
 </section>
 <div class="article-cover container"><div class="img-reveal" data-img-reveal>${img(a.image, '')}</div></div>
