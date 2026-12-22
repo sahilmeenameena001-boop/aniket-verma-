@@ -830,7 +830,7 @@ function blogsIndex() {
 ${pageHero({
   kicker: 'Blogs',
   title: 'Notes from <em>the bar</em>',
-  text: 'Short explainers, updates from court and practical legal pointers, as shared on our Instagram.',
+  text: 'Short explainers, updates from court and practical legal pointers, as shared on our social handle.',
   image: 'law-library',
   crumbs: [['Home', '/'], ['Blogs']],
 })}
