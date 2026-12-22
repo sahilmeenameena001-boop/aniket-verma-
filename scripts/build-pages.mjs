@@ -26,6 +26,11 @@ const img = (name, alt, cls = '', eager = false) =>
   `<img class="${cls}" src="/images/${name}.webp" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
 const arrowUp = `<svg class="ico-arrow ico-arrow-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>`;
+const instaIcon = `<svg class="ico-insta" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg>`;
+const followBtn = (cls, stacked = false) =>
+  `<a class="btn ${cls} btn-follow magnetic" href="${site.instagram}" target="_blank" rel="noopener">${instaIcon}${
+    stacked ? `<span class="follow-text"><small>Follow us</small>@${site.instagramHandle}</span>` : `<span>Follow @${site.instagramHandle}</span>`
+  }${stacked ? '' : arrowUp}</a>`;
 const arrow = `<svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 const icons = {
   clarity: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>',
@@ -116,6 +121,7 @@ function footer(credit = '') {
       <div>
         <h4>Reach us</h4>
         <ul class="footer-contact">${contactLines()}</ul>
+        ${followBtn('btn-outline-light footer-follow', true)}
       </div>
     </div>
     <div class="footer-bottom">
@@ -817,7 +823,6 @@ ${ctaBand('Facing a similar issue?')}`;
 }
 
 function blogsIndex() {
-  const handle = 'ankitvermaandassociates';
   const reels = instaPosts.filter((p) => p.kind === 'reel').length;
   const chip = (k, label, count, on = false) =>
     `<button class="blog-chip${on ? ' is-on' : ''}" type="button" data-blog-filter="${k}" aria-pressed="${on}">${label}<sup>${count}</sup></button>`;
@@ -846,7 +851,7 @@ ${pageHero({
     </div>
     <div class="blog-follow" data-reveal>
       <p class="muted">New posts go up on Instagram first. Follow along for regular legal updates.</p>
-      <a class="btn btn-dark magnetic" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener"><span>Follow @${handle}</span>${arrowUp}</a>
+      ${followBtn('btn-dark')}
     </div>
   </div>
 </section>
