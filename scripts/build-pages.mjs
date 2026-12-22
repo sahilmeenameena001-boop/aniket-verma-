@@ -4,11 +4,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, practices, pillars, homeFaqs, blogMeta, processSteps, journey } from '../src/content.mjs';
 import { loadArticles } from './blog.mjs';
+import { loadInstagram } from './instagram.mjs';
 import { AV, SCALES, WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from '../src/marks.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Blog posts from BLOG/*.md, sorted by blogMeta order (first = featured).
 const articles = loadArticles(join(root, 'BLOG'), blogMeta);
+// Instagram posts from BLOG/instagram-embeds.txt, in the order they appear there.
+const instaPosts = loadInstagram(join(root, 'BLOG', 'instagram-embeds.txt'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 
@@ -42,6 +45,7 @@ const nav = [
   ['About Us', '/about/'],
   ['Practice Areas', '/practice-areas/'],
   ['Insights', '/insights/'],
+  ['Blogs', '/blogs/'],
   ['Contact', '/contact/'],
 ];
 
@@ -812,6 +816,61 @@ ${ctaBand('Facing a similar issue?')}`;
   });
 }
 
+function blogsIndex() {
+  const handle = 'ankitvermaandassociates';
+  const reels = instaPosts.filter((p) => p.kind === 'reel').length;
+  const chip = (k, label, count, on = false) =>
+    `<button class="blog-chip${on ? ' is-on' : ''}" type="button" data-blog-filter="${k}" aria-pressed="${on}">${label}<sup>${count}</sup></button>`;
+  const card = (p) => `
+      <article class="blog-card" data-blog-card data-kind="${p.kind}">
+        <div class="blog-card-top"><span class="blog-n">No. ${p.n}</span><span class="blog-kind">${p.kind === 'reel' ? 'Reel' : 'Post'}</span></div>
+        <div class="blog-embed">${p.embed}</div>
+        <a class="link-line blog-open" href="${p.url}" target="_blank" rel="noopener">Open on Instagram ${arrowUp}</a>
+      </article>`;
+  const body = `
+${pageHero({
+  kicker: 'Blogs',
+  title: 'Notes from <em>the bar</em>',
+  text: 'Short explainers, updates from court and practical legal pointers, as shared on our Instagram.',
+  image: 'law-library',
+  crumbs: [['Home', '/'], ['Blogs']],
+})}
+<section class="section blogs" data-blogs>
+  <div class="container">
+    <div class="section-head split">
+      <div>${eyebrow('On Instagram')}<h2 data-split>From our <em>feed</em></h2></div>
+      <div class="blog-controls" data-reveal>
+        <div class="blog-chips" role="group" aria-label="Filter posts">${chip('all', 'All', instaPosts.length, true)}${chip('post', 'Posts', instaPosts.length - reels)}${reels ? chip('reel', 'Reels', reels) : ''}</div>
+        <div class="blog-nav">
+          <span class="blog-count" aria-live="polite"><b data-blog-current>01</b> / <span data-blog-total>${String(instaPosts.length).padStart(2, '0')}</span></span>
+          <button class="blog-arrow" type="button" data-blog-prev aria-label="Previous posts">${arrow}</button>
+          <button class="blog-arrow" type="button" data-blog-next aria-label="Next posts">${arrow}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="blog-rail" data-blog-rail data-lenis-prevent tabindex="0" aria-label="Instagram posts, scroll sideways">
+    <div class="blog-track" data-blog-track>${instaPosts.map(card).join('')}
+    </div>
+  </div>
+  <div class="container">
+    <div class="blog-bar" aria-hidden="true"><span data-blog-bar></span></div>
+    <div class="blog-follow" data-reveal>
+      <p class="muted">New posts go up on Instagram first. Follow along for regular legal updates.</p>
+      <a class="btn btn-dark magnetic" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener"><span>Follow @${handle}</span>${arrowUp}</a>
+    </div>
+  </div>
+</section>
+${ctaBand('Facing a similar issue?')}`;
+  return layout({
+    title: `Blogs | ${site.firm}`,
+    description: `Legal explainers and updates from ${site.firm}, as shared on Instagram.`,
+    active: '/blogs/',
+    body,
+    bodyClass: 'page-blogs',
+  });
+}
+
 function articlePage(a) {
   // Keep reading: posts on the same statute first, then the rest.
   const others = articles
@@ -902,6 +961,7 @@ const pages = {
   'about/index.html': about(),
   'practice-areas/index.html': practiceIndex(),
   'insights/index.html': insightsIndex(),
+  'blogs/index.html': blogsIndex(),
   'contact/index.html': contact(),
   '404.html': notFound(),
 };

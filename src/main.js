@@ -420,6 +420,8 @@ function cursor() {
     const t = e.target.closest('a, button, [data-tilt], input, select, textarea, label');
     c.classList.toggle('is-link', !!t && !t.closest('.insight-card, .practice-card, .feature-insight'));
     c.classList.toggle('is-view', !!e.target.closest('.insight-card, .practice-card, .feature-insight'));
+    // Instagram embeds are iframes: the dot can't follow inside them, so it steps aside.
+    c.classList.toggle('is-hidden', !!e.target.closest('.blog-embed'));
   });
   document.addEventListener('mouseleave', () => gsap.to(c, { autoAlpha: 0 }));
   document.addEventListener('mouseenter', () => gsap.to(c, { autoAlpha: 1 }));
@@ -459,6 +461,117 @@ function forms() {
   });
 }
 
+/* ---------------- Blogs: Instagram rail ---------------- */
+function loadInstagramEmbeds(rail) {
+  const run = () => window.instgrm && window.instgrm.Embeds.process();
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    if (window.instgrm) return run();
+    const s = document.createElement('script');
+    s.src = 'https://www.instagram.com/embed.js';
+    s.async = true;
+    s.onload = run;
+    document.body.appendChild(s);
+  }, { rootMargin: '600px 0px' });
+  io.observe(rail);
+}
+
+function blogs() {
+  const rail = $('[data-blog-rail]');
+  if (!rail) return;
+  const track = $('[data-blog-track]', rail);
+  const cards = $$('[data-blog-card]', track);
+  const cur = $('[data-blog-current]');
+  const total = $('[data-blog-total]');
+  const bar = $('[data-blog-bar]');
+  const prev = $('[data-blog-prev]');
+  const next = $('[data-blog-next]');
+  const pad = (n) => String(n).padStart(2, '0');
+  const visible = () => cards.filter((c) => c.style.display !== 'none');
+  const step = () => {
+    const v = visible();
+    return v.length > 1 ? v[1].offsetLeft - v[0].offsetLeft : rail.clientWidth;
+  };
+
+  loadInstagramEmbeds(rail);
+
+  const update = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const p = max > 0 ? rail.scrollLeft / max : 1;
+    const n = visible().length;
+    const i = p > 0.995 ? n : Math.min(n, Math.round(rail.scrollLeft / step()) + 1);
+    cur.textContent = pad(i);
+    total.textContent = pad(n);
+    gsap.to(bar, { scaleX: Math.max(p, 1 / Math.max(n, 1)), duration: 0.4, ease: 'power3.out', overwrite: true });
+    prev.disabled = rail.scrollLeft < 4;
+    next.disabled = rail.scrollLeft > max - 4;
+  };
+  rail.addEventListener('scroll', update, { passive: true });
+  const go = (dir) => rail.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+
+  // Embeds change height as they load; keep ScrollTrigger and the counter in step.
+  let t;
+  new ResizeObserver(() => {
+    clearTimeout(t);
+    t = setTimeout(() => { update(); ScrollTrigger.refresh(); }, 200);
+  }).observe(track);
+
+  // Drag to scroll with a mouse (touch and trackpads scroll natively).
+  let down = null;
+  let moved = false;
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = { x: e.clientX, left: rail.scrollLeft };
+    moved = false;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - down.x;
+    if (!moved && Math.abs(dx) > 6) { moved = true; rail.classList.add('is-dragging'); }
+    if (moved) rail.scrollLeft = down.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!down) return;
+    down = null;
+    rail.classList.remove('is-dragging');
+  });
+  rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+  // Filter chips: cards leave, the rest slide in sideways.
+  $$('[data-blog-filter]').forEach((chip) =>
+    chip.addEventListener('click', () => {
+      if (chip.classList.contains('is-on')) return;
+      $$('[data-blog-filter]').forEach((c) => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip); });
+      const k = chip.dataset.blogFilter;
+      const show = (c) => k === 'all' || c.dataset.kind === k;
+      const apply = () => {
+        cards.forEach((c) => (c.style.display = show(c) ? '' : 'none'));
+        rail.scrollLeft = 0;
+        update();
+        if (!reduced) gsap.fromTo(visible(), { x: 90, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.8, stagger: 0.06, ease: 'expo.out', clearProps: 'transform' });
+        ScrollTrigger.refresh();
+      };
+      if (reduced) return apply();
+      gsap.to(visible(), { x: -60, autoAlpha: 0, duration: 0.3, stagger: 0.02, ease: 'power2.in', onComplete: apply });
+    })
+  );
+
+  // Entrance: cards slide in from the right, one after another.
+  if (!reduced) {
+    gsap.set(cards, { x: 140, autoAlpha: 0 });
+    ScrollTrigger.create({
+      trigger: rail,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => gsap.to(cards, { x: 0, autoAlpha: 1, duration: 1.1, stagger: 0.07, ease: 'expo.out', clearProps: 'transform' }),
+    });
+  }
+  update();
+}
+
 /* ---------------- Boot ---------------- */
 async function boot() {
   bindLogoMorph();
@@ -469,6 +582,7 @@ async function boot() {
   cursor();
   magnetic();
   tilt();
+  blogs();
 
   if (reduced) {
     $$('[data-loader]').forEach((l) => l.remove());

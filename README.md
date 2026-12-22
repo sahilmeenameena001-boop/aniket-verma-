@@ -16,6 +16,7 @@ npm run preview  # serve the build
 | Path | What it is |
 |------|-----------|
 | `src/content.mjs` | **All copy**: practice areas, FAQs, articles, contact details |
+| `BLOG/instagram-embeds.txt` | Instagram embed codes for the Blogs page: paste a new post's embed code at the end |
 | `scripts/build-pages.mjs` | Templates that generate every HTML page from the content (runs automatically before `dev`/`build`) |
 | `src/main.js` | Animations and interactions |
 | `src/style.css` | Design system and layout |
@@ -27,7 +28,7 @@ Edit `src/content.mjs`, then run `npm run pages` (or just restart `npm run dev`)
 
 ### Pages (15)
 
-Home, About, Practice Areas (index + 6 detail pages), Insights (index + 3 articles), Contact, 404.
+Home, About, Practice Areas (index + 6 detail pages), Insights (index + 6 articles), Blogs (Instagram posts in a horizontal rail), Contact, 404.
 
 ### Animations (GSAP 3 + Lenis)
 
