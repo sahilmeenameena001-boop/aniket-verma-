@@ -840,7 +840,6 @@ ${pageHero({
       <div>${eyebrow('On Instagram')}<h2 data-split>From our <em>feed</em></h2></div>
       <div class="blog-controls" data-reveal>
         <div class="blog-chips" role="group" aria-label="Filter posts">${chip('all', 'All', instaPosts.length, true)}${chip('post', 'Posts', instaPosts.length - reels)}${reels ? chip('reel', 'Reels', reels) : ''}</div>
-        <span class="blog-hint">Click a post to bring it forward</span>
       </div>
     </div>
     <div class="blog-grid" data-blog-grid>${instaPosts.map(card).join('')}
