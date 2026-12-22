@@ -4,11 +4,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, practices, pillars, homeFaqs, blogMeta, processSteps, journey } from '../src/content.mjs';
 import { loadArticles } from './blog.mjs';
+import { loadInstagram } from './instagram.mjs';
 import { AV, SCALES, WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from '../src/marks.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Blog posts from BLOG/*.md, sorted by blogMeta order (first = featured).
 const articles = loadArticles(join(root, 'BLOG'), blogMeta);
+// Instagram posts from BLOG/instagram-embeds.txt, in the order they appear there.
+const instaPosts = loadInstagram(join(root, 'BLOG', 'instagram-embeds.txt'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 
@@ -32,6 +35,7 @@ const icons = {
   pin: '<svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
   phone: '<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
   mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
   shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
 };
@@ -42,6 +46,7 @@ const nav = [
   ['About Us', '/about/'],
   ['Practice Areas', '/practice-areas/'],
   ['Insights', '/insights/'],
+  ['Blogs', '/blogs/'],
   ['Contact', '/contact/'],
 ];
 
@@ -80,6 +85,7 @@ const contactLines = () =>
     site.phone && `<li>${icons.phone}<a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a></li>`,
     site.email && `<li>${icons.mail}<a href="mailto:${site.email}">${esc(site.email)}</a></li>`,
     `<li>${icons.linkedin}<a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn profile</a></li>`,
+    `<li>${icons.instagram}<a href="${site.instagram}" target="_blank" rel="noopener">Instagram profile</a></li>`,
   ]
     .filter(Boolean)
     .join('');
@@ -812,6 +818,56 @@ ${ctaBand('Facing a similar issue?')}`;
   });
 }
 
+function blogsIndex() {
+  const reels = instaPosts.filter((p) => p.kind === 'reel').length;
+  const chip = (k, label, count, on = false) =>
+    `<button class="blog-chip${on ? ' is-on' : ''}" type="button" data-blog-filter="${k}" aria-pressed="${on}">${label}<sup>${count}</sup></button>`;
+  const card = (p) => `
+      <article class="blog-card" data-blog-card data-kind="${p.kind}" data-url="${p.url}" data-embed="${p.embed}" tabindex="0" role="button" aria-label="Post No. ${p.n}: bring to front">
+        <div class="blog-card-top"><span class="blog-n">No. ${p.n}</span><span class="blog-kind">${p.kind === 'reel' ? 'Reel' : 'Post'}</span></div>
+        <div class="blog-embed"><iframe src="${p.embed}" title="Instagram ${p.kind} No. ${p.n}" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
+      </article>`;
+  const body = `
+${pageHero({
+  kicker: 'Blogs',
+  title: 'Notes from <em>the bar</em>',
+  text: 'Short explainers, updates from court and practical legal pointers, as shared on our social handle.',
+  image: 'law-library',
+  crumbs: [['Home', '/'], ['Blogs']],
+})}
+<section class="section blogs" data-blogs>
+  <div class="container">
+    <div class="section-head split">
+      <div>${eyebrow('On Instagram')}<h2 data-split>From our <em>feed</em></h2></div>
+      <div class="blog-controls" data-reveal>
+        <div class="blog-chips" role="group" aria-label="Filter posts">${chip('all', 'All', instaPosts.length, true)}${chip('post', 'Posts', instaPosts.length - reels)}${reels ? chip('reel', 'Reels', reels) : ''}</div>
+      </div>
+    </div>
+    <div class="blog-grid" data-blog-grid>${instaPosts.map(card).join('')}
+    </div>
+  </div>
+</section>
+<div class="blog-pop" data-blog-pop hidden>
+  <div class="blog-pop-shade" data-blog-close></div>
+  <div class="blog-pop-card" data-blog-pop-card role="dialog" aria-modal="true" aria-label="Instagram post">
+    <div class="blog-card-top"><span class="blog-n" data-blog-pop-n></span><span class="blog-kind" data-blog-pop-kind></span></div>
+    <a class="blog-pop-link" data-blog-pop-link href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram">
+      <div class="blog-embed"><iframe data-blog-pop-frame title="Instagram post" scrolling="no" tabindex="-1"></iframe></div>
+      <span class="blog-pop-cta">Click again to open on Instagram ${arrowUp}</span>
+    </a>
+  </div>
+  <button class="blog-pop-close" type="button" data-blog-close aria-label="Close"><span></span><span></span></button>
+</div>
+${ctaBand('Facing a similar issue?')}`;
+  return layout({
+    title: `Blogs | ${site.firm}`,
+    description: `Legal explainers and updates from ${site.firm}, as shared on Instagram.`,
+    active: '/blogs/',
+    body,
+    bodyClass: 'page-blogs',
+  });
+}
+
 function articlePage(a) {
   // Keep reading: posts on the same statute first, then the rest.
   const others = articles
@@ -902,6 +958,7 @@ const pages = {
   'about/index.html': about(),
   'practice-areas/index.html': practiceIndex(),
   'insights/index.html': insightsIndex(),
+  'blogs/index.html': blogsIndex(),
   'contact/index.html': contact(),
   '404.html': notFound(),
 };

@@ -16,6 +16,8 @@ export const site = {
   address: 'Chamber No. 3, Patiala House Court, New Delhi',
   formEndpoint: '', // e.g. a Formspree / Web3Forms URL
   linkedin: LINKEDIN,
+  instagram: 'https://www.instagram.com/ankitvermaandassociates/',
+  instagramHandle: 'ankitvermaandassociates',
   values: ['Clarity', 'Innovation', 'Responsiveness', 'Integrity'],
   forums: ['Supreme Court of India', 'Delhi High Court', 'Saket District Courts', 'Chief Metropolitan Magistrate Courts', 'District & Sessions Courts', 'Appellate Tribunals'],
   education: {

@@ -798,3 +798,86 @@ section.tone-b { background: var(--paper-2); }
 .art-quote { margin: 0 0 56px; padding: 6px 0 6px 28px; border-left: 2px solid var(--gold); font: italic 400 clamp(1.25rem, 1.9vw, 1.55rem)/1.5 var(--serif); color: var(--ink-3); }
 .insight-grid-index { margin-top: 28px; }
 .insight-card h3 { font-size: 1.35rem; }
+
+/* ==========================================================================
+   Blogs: Instagram grid (fixed-size cards, pop to front)
+   ========================================================================== */
+.page-blogs .page-hero .eyebrow { font-size: clamp(0.95rem, 1.3vw, 1.15rem); gap: 16px; }
+.page-blogs .page-hero .eyebrow::before { width: 48px; }
+.blogs .section-head { margin-bottom: clamp(32px, 4vw, 52px); }
+.blog-controls { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.blog-chips { display: flex; gap: 8px; }
+.blog-chip {
+  font: 500 0.82rem/1 var(--sans); letter-spacing: 0.04em; color: var(--text); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; cursor: pointer;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.blog-chip sup { font-size: 0.62rem; margin-left: 4px; color: var(--gold); transition: color 0.4s; }
+.blog-chip:hover { border-color: var(--gold); }
+.blog-chip.is-on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.blog-chip.is-on sup { color: var(--gold-2); }
+
+.blog-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+.blog-card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 10px 10px 12px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; outline: none;
+  box-shadow: 0 1px 0 rgba(20, 22, 26, 0.03);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.55s var(--ease), opacity 0.5s var(--ease), filter 0.5s var(--ease);
+}
+.blog-card::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  border: 1px solid var(--gold); opacity: 0; transition: opacity 0.5s var(--ease);
+}
+.blog-card:focus-visible::before, .blog-card.is-source::before { opacity: 1; }
+@media (hover: hover) {
+  .blog-card:hover { transform: translateY(-10px) scale(1.09); box-shadow: 0 40px 80px rgba(20, 22, 26, 0.2); z-index: 3; }
+  .blog-card:hover::before { opacity: 1; }
+  .blog-grid:hover .blog-card:not(:hover) { opacity: 0.6; filter: grayscale(0.7); transform: scale(0.97); }
+}
+.blog-card.is-source { opacity: 0.25 !important; }
+.blog-card-top { display: flex; justify-content: space-between; align-items: center; padding: 2px 2px 0; }
+.blog-n { font: 400 1.05rem/1 var(--serif); color: var(--gold); }
+.blog-kind { font: 600 0.6rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; }
+.blog-card[data-kind='reel'] .blog-kind { color: var(--white); background: var(--plum); border-color: var(--plum); }
+
+/* Fixed window onto the embed (rendered 326px wide): the 54px header plus the image, no
+   caption, no likes footer. Grid cards crop to a square image so every post fits the same
+   box; the popped card shows the full 4:5 image. */
+.blog-embed { --h: 380; position: relative; aspect-ratio: 326 / var(--h); overflow: hidden; border-radius: 4px; background: var(--paper); }
+.blog-pop-card .blog-embed { --h: 452; }
+.blog-embed iframe {
+  position: absolute; top: 0; left: 0; width: 326px; height: calc(var(--h) * 1px); border: 0;
+  transform-origin: 0 0; transform: scale(var(--s, 1)); pointer-events: none;
+}
+
+
+/* Popped card */
+.blog-pop { position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 24px; }
+.blog-pop[hidden] { display: none; }
+.blog-pop-shade { position: absolute; inset: 0; background: rgba(20, 22, 26, 0.78); backdrop-filter: blur(6px); }
+.blog-pop-card {
+  position: relative; width: min(440px, 88vw, calc((88vh - 120px) * 326 / 452));
+  display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 16px;
+  background: var(--white); border-radius: 10px; box-shadow: 0 60px 120px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--gold);
+}
+.blog-pop-link { display: flex; flex-direction: column; gap: 14px; color: inherit; outline: none; }
+.blog-pop-link:focus-visible .blog-embed { box-shadow: 0 0 0 2px var(--gold); }
+.blog-pop-cta { display: inline-flex; align-items: center; gap: 8px; align-self: center; font: 500 0.88rem/1 var(--sans); color: var(--gold); }
+.blog-pop-link:hover .blog-pop-cta .ico-arrow { transform: translate(3px, -3px); }
+.blog-pop-cta .ico-arrow { transition: transform 0.4s var(--ease); }
+.blog-pop-close {
+  position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  background: var(--white); border: 0; display: grid; place-items: center;
+}
+.blog-pop-close span { position: absolute; width: 20px; height: 1.5px; background: var(--ink); transform: rotate(45deg); }
+.blog-pop-close span + span { transform: rotate(-45deg); }
+.blog-pop-close:hover { background: var(--gold); }
+
+@media (max-width: 1200px) { .blog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .blog-pop-close { top: 14px; right: 14px; width: 44px; height: 44px; }
+}
+

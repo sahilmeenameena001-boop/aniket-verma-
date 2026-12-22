@@ -418,8 +418,8 @@ function cursor() {
   }, { passive: true });
   document.addEventListener('mouseover', (e) => {
     const t = e.target.closest('a, button, [data-tilt], input, select, textarea, label');
-    c.classList.toggle('is-link', !!t && !t.closest('.insight-card, .practice-card, .feature-insight'));
-    c.classList.toggle('is-view', !!e.target.closest('.insight-card, .practice-card, .feature-insight'));
+    c.classList.toggle('is-link', !!t && !t.closest('.insight-card, .practice-card, .feature-insight, .blog-card, .blog-pop-link'));
+    c.classList.toggle('is-view', !!e.target.closest('.insight-card, .practice-card, .feature-insight, .blog-card, .blog-pop-link'));
   });
   document.addEventListener('mouseleave', () => gsap.to(c, { autoAlpha: 0 }));
   document.addEventListener('mouseenter', () => gsap.to(c, { autoAlpha: 1 }));
@@ -459,6 +459,107 @@ function forms() {
   });
 }
 
+/* ---------------- Blogs: Instagram grid ---------------- */
+// Each card shows a fixed window of Instagram's caption-free embed (header + image),
+// scaled to the card's width, so every card is the same size.
+const EMBED_W = 326;
+function fitEmbeds() {
+  const fit = () => $$('.blog-embed').forEach((el) => el.style.setProperty('--s', el.clientWidth / EMBED_W));
+  fit();
+  new ResizeObserver(fit).observe(document.body);
+}
+
+function blogs() {
+  const grid = $('[data-blog-grid]');
+  if (!grid) return;
+  const cards = $$('[data-blog-card]', grid);
+  const pop = $('[data-blog-pop]');
+  const popCard = $('[data-blog-pop-card]', pop);
+  const frame = $('[data-blog-pop-frame]', pop);
+  const link = $('[data-blog-pop-link]', pop);
+  fitEmbeds();
+
+  // Click (or Enter) brings a card to the front; clicking the popped card opens Instagram.
+  let from = null;
+  const open = (card) => {
+    from = card;
+    $('[data-blog-pop-n]', pop).textContent = $('.blog-n', card).textContent;
+    $('[data-blog-pop-kind]', pop).textContent = $('.blog-kind', card).textContent;
+    link.href = card.dataset.url;
+    frame.src = card.dataset.embed;
+    pop.hidden = false;
+    lockScroll(true);
+    const s = $('.blog-embed', popCard);
+    s.style.setProperty('--s', s.clientWidth / EMBED_W);
+    card.classList.add('is-source');
+    if (reduced) return link.focus();
+    const a = card.getBoundingClientRect();
+    const b = popCard.getBoundingClientRect();
+    gsap.timeline({ onComplete: () => link.focus() })
+      .fromTo('.blog-pop-shade', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0)
+      .fromTo(popCard,
+        { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), scale: a.width / b.width },
+        { x: 0, y: 0, scale: 1, duration: 0.75, ease: 'back.out(1.25)' }, 0)
+      .fromTo('.blog-pop-close', { autoAlpha: 0, rotate: -90 }, { autoAlpha: 1, rotate: 0, duration: 0.5 }, 0.3)
+      .fromTo('.blog-pop-cta', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.45);
+  };
+  const close = () => {
+    if (pop.hidden) return;
+    const card = from;
+    const done = () => {
+      pop.hidden = true;
+      frame.removeAttribute('src');
+      card.classList.remove('is-source');
+      gsap.set([popCard, '.blog-pop-shade'], { clearProps: 'all' });
+      lockScroll(false);
+      card.focus({ preventScroll: true });
+    };
+    if (reduced) return done();
+    const a = card.getBoundingClientRect();
+    const b = popCard.getBoundingClientRect();
+    gsap.timeline({ onComplete: done })
+      .to('.blog-pop-close', { autoAlpha: 0, duration: 0.2 }, 0)
+      .to(popCard, { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), scale: a.width / b.width, duration: 0.5, ease: 'power3.inOut' }, 0)
+      .to('.blog-pop-shade', { autoAlpha: 0, duration: 0.4 }, 0.1);
+  };
+  cards.forEach((card) => {
+    card.addEventListener('click', () => open(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }
+    });
+  });
+  $$('[data-blog-close]', pop).forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  link.addEventListener('click', () => setTimeout(close, 300));
+
+  // Filter chips: cards leave, the rest slide in sideways.
+  const visible = () => cards.filter((c) => c.style.display !== 'none');
+  $$('[data-blog-filter]').forEach((chip) =>
+    chip.addEventListener('click', () => {
+      if (chip.classList.contains('is-on')) return;
+      $$('[data-blog-filter]').forEach((c) => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip); });
+      const k = chip.dataset.blogFilter;
+      const apply = () => {
+        cards.forEach((c) => (c.style.display = k === 'all' || c.dataset.kind === k ? '' : 'none'));
+        if (!reduced) gsap.fromTo(visible(), { x: 70, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.8, stagger: 0.05, ease: 'expo.out', clearProps: 'transform' });
+        ScrollTrigger.refresh();
+      };
+      if (reduced) return apply();
+      gsap.to(visible(), { x: -50, autoAlpha: 0, duration: 0.28, stagger: 0.02, ease: 'power2.in', onComplete: apply });
+    })
+  );
+
+  // Entrance: each row slides in from the right, card after card.
+  if (!reduced) {
+    gsap.set(cards, { x: 110, autoAlpha: 0 });
+    ScrollTrigger.batch(cards, {
+      start: 'top 92%',
+      once: true,
+      onEnter: (els) => gsap.to(els, { x: 0, autoAlpha: 1, duration: 1, stagger: 0.08, ease: 'expo.out', clearProps: 'transform' }),
+    });
+  }
+}
+
 /* ---------------- Boot ---------------- */
 async function boot() {
   bindLogoMorph();
@@ -469,6 +570,7 @@ async function boot() {
   cursor();
   magnetic();
   tilt();
+  blogs();
 
   if (reduced) {
     $$('[data-loader]').forEach((l) => l.remove());
