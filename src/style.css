@@ -850,7 +850,6 @@ section.tone-b { background: var(--paper-2); }
   transform-origin: 0 0; transform: scale(var(--s, 1)); pointer-events: none;
 }
 
-.blog-follow { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 56px; }
 
 /* Popped card */
 .blog-pop { position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 24px; }
@@ -882,10 +881,3 @@ section.tone-b { background: var(--paper-2); }
   .blog-pop-close { top: 14px; right: 14px; width: 44px; height: 44px; }
 }
 
-/* Instagram follow button (Blogs page and the footer's Reach us column) */
-.btn-follow .ico-insta { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
-.btn-follow .ico-insta .dot { fill: currentColor; stroke: none; }
-.footer-follow { margin-top: 26px; max-width: 100%; padding: 12px 18px 12px 16px; gap: 12px; border-radius: 14px; }
-.footer-follow .ico-insta { width: 24px; height: 24px; color: var(--gold-2); }
-.follow-text { display: grid; gap: 5px; text-align: left; font-size: 0.8rem; line-height: 1.2; min-width: 0; white-space: nowrap; }
-.follow-text small { font: 600 0.62rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-2); }

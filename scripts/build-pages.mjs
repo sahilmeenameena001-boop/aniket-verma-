@@ -26,11 +26,6 @@ const img = (name, alt, cls = '', eager = false) =>
   `<img class="${cls}" src="/images/${name}.webp" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
 const arrowUp = `<svg class="ico-arrow ico-arrow-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>`;
-const instaIcon = `<svg class="ico-insta" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.3" cy="6.7" r="1"/></svg>`;
-const followBtn = (cls, stacked = false) =>
-  `<a class="btn ${cls} btn-follow magnetic" href="${site.instagram}" target="_blank" rel="noopener">${instaIcon}${
-    stacked ? `<span class="follow-text"><small>Follow us</small>@${site.instagramHandle}</span>` : `<span>Follow @${site.instagramHandle}</span>`
-  }${stacked ? '' : arrowUp}</a>`;
 const arrow = `<svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 const icons = {
   clarity: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>',
@@ -40,6 +35,7 @@ const icons = {
   pin: '<svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
   phone: '<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
   mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
   shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
 };
@@ -89,6 +85,7 @@ const contactLines = () =>
     site.phone && `<li>${icons.phone}<a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a></li>`,
     site.email && `<li>${icons.mail}<a href="mailto:${site.email}">${esc(site.email)}</a></li>`,
     `<li>${icons.linkedin}<a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn profile</a></li>`,
+    `<li>${icons.instagram}<a href="${site.instagram}" target="_blank" rel="noopener">Instagram profile</a></li>`,
   ]
     .filter(Boolean)
     .join('');
@@ -121,7 +118,6 @@ function footer(credit = '') {
       <div>
         <h4>Reach us</h4>
         <ul class="footer-contact">${contactLines()}</ul>
-        ${followBtn('btn-outline-light footer-follow', true)}
       </div>
     </div>
     <div class="footer-bottom">
@@ -848,10 +844,6 @@ ${pageHero({
       </div>
     </div>
     <div class="blog-grid" data-blog-grid>${instaPosts.map(card).join('')}
-    </div>
-    <div class="blog-follow" data-reveal>
-      <p class="muted">New posts go up on Instagram first. Follow along for regular legal updates.</p>
-      ${followBtn('btn-dark')}
     </div>
   </div>
 </section>
