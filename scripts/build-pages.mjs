@@ -822,10 +822,9 @@ function blogsIndex() {
   const chip = (k, label, count, on = false) =>
     `<button class="blog-chip${on ? ' is-on' : ''}" type="button" data-blog-filter="${k}" aria-pressed="${on}">${label}<sup>${count}</sup></button>`;
   const card = (p) => `
-      <article class="blog-card" data-blog-card data-kind="${p.kind}">
+      <article class="blog-card" data-blog-card data-kind="${p.kind}" data-url="${p.url}" data-embed="${p.embed}" tabindex="0" role="button" aria-label="Post No. ${p.n}: bring to front">
         <div class="blog-card-top"><span class="blog-n">No. ${p.n}</span><span class="blog-kind">${p.kind === 'reel' ? 'Reel' : 'Post'}</span></div>
-        <div class="blog-embed">${p.embed}</div>
-        <a class="link-line blog-open" href="${p.url}" target="_blank" rel="noopener">Open on Instagram ${arrowUp}</a>
+        <div class="blog-embed"><iframe src="${p.embed}" title="Instagram ${p.kind} No. ${p.n}" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
       </article>`;
   const body = `
 ${pageHero({
@@ -841,26 +840,28 @@ ${pageHero({
       <div>${eyebrow('On Instagram')}<h2 data-split>From our <em>feed</em></h2></div>
       <div class="blog-controls" data-reveal>
         <div class="blog-chips" role="group" aria-label="Filter posts">${chip('all', 'All', instaPosts.length, true)}${chip('post', 'Posts', instaPosts.length - reels)}${reels ? chip('reel', 'Reels', reels) : ''}</div>
-        <div class="blog-nav">
-          <span class="blog-count" aria-live="polite"><b data-blog-current>01</b> / <span data-blog-total>${String(instaPosts.length).padStart(2, '0')}</span></span>
-          <button class="blog-arrow" type="button" data-blog-prev aria-label="Previous posts">${arrow}</button>
-          <button class="blog-arrow" type="button" data-blog-next aria-label="Next posts">${arrow}</button>
-        </div>
+        <span class="blog-hint">Click a post to bring it forward</span>
       </div>
     </div>
-  </div>
-  <div class="blog-rail" data-blog-rail data-lenis-prevent tabindex="0" aria-label="Instagram posts, scroll sideways">
-    <div class="blog-track" data-blog-track>${instaPosts.map(card).join('')}
+    <div class="blog-grid" data-blog-grid>${instaPosts.map(card).join('')}
     </div>
-  </div>
-  <div class="container">
-    <div class="blog-bar" aria-hidden="true"><span data-blog-bar></span></div>
     <div class="blog-follow" data-reveal>
       <p class="muted">New posts go up on Instagram first. Follow along for regular legal updates.</p>
       <a class="btn btn-dark magnetic" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener"><span>Follow @${handle}</span>${arrowUp}</a>
     </div>
   </div>
 </section>
+<div class="blog-pop" data-blog-pop hidden>
+  <div class="blog-pop-shade" data-blog-close></div>
+  <div class="blog-pop-card" data-blog-pop-card role="dialog" aria-modal="true" aria-label="Instagram post">
+    <div class="blog-card-top"><span class="blog-n" data-blog-pop-n></span><span class="blog-kind" data-blog-pop-kind></span></div>
+    <a class="blog-pop-link" data-blog-pop-link href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram">
+      <div class="blog-embed"><iframe data-blog-pop-frame title="Instagram post" scrolling="no" tabindex="-1"></iframe></div>
+      <span class="blog-pop-cta">Click again to open on Instagram ${arrowUp}</span>
+    </a>
+  </div>
+  <button class="blog-pop-close" type="button" data-blog-close aria-label="Close"><span></span><span></span></button>
+</div>
 ${ctaBand('Facing a similar issue?')}`;
   return layout({
     title: `Blogs | ${site.firm}`,

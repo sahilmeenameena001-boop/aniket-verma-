@@ -418,10 +418,8 @@ function cursor() {
   }, { passive: true });
   document.addEventListener('mouseover', (e) => {
     const t = e.target.closest('a, button, [data-tilt], input, select, textarea, label');
-    c.classList.toggle('is-link', !!t && !t.closest('.insight-card, .practice-card, .feature-insight'));
-    c.classList.toggle('is-view', !!e.target.closest('.insight-card, .practice-card, .feature-insight'));
-    // Instagram embeds are iframes: the dot can't follow inside them, so it steps aside.
-    c.classList.toggle('is-hidden', !!e.target.closest('.blog-embed'));
+    c.classList.toggle('is-link', !!t && !t.closest('.insight-card, .practice-card, .feature-insight, .blog-card, .blog-pop-link'));
+    c.classList.toggle('is-view', !!e.target.closest('.insight-card, .practice-card, .feature-insight, .blog-card, .blog-pop-link'));
   });
   document.addEventListener('mouseleave', () => gsap.to(c, { autoAlpha: 0 }));
   document.addEventListener('mouseenter', () => gsap.to(c, { autoAlpha: 1 }));
@@ -461,115 +459,105 @@ function forms() {
   });
 }
 
-/* ---------------- Blogs: Instagram rail ---------------- */
-function loadInstagramEmbeds(rail) {
-  const run = () => window.instgrm && window.instgrm.Embeds.process();
-  const io = new IntersectionObserver((entries) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    io.disconnect();
-    if (window.instgrm) return run();
-    const s = document.createElement('script');
-    s.src = 'https://www.instagram.com/embed.js';
-    s.async = true;
-    s.onload = run;
-    document.body.appendChild(s);
-  }, { rootMargin: '600px 0px' });
-  io.observe(rail);
+/* ---------------- Blogs: Instagram grid ---------------- */
+// Each card shows a fixed window of Instagram's caption-free embed (header + image),
+// scaled to the card's width, so every card is the same size.
+const EMBED_W = 326;
+function fitEmbeds() {
+  const fit = () => $$('.blog-embed').forEach((el) => el.style.setProperty('--s', el.clientWidth / EMBED_W));
+  fit();
+  new ResizeObserver(fit).observe(document.body);
 }
 
 function blogs() {
-  const rail = $('[data-blog-rail]');
-  if (!rail) return;
-  const track = $('[data-blog-track]', rail);
-  const cards = $$('[data-blog-card]', track);
-  const cur = $('[data-blog-current]');
-  const total = $('[data-blog-total]');
-  const bar = $('[data-blog-bar]');
-  const prev = $('[data-blog-prev]');
-  const next = $('[data-blog-next]');
-  const pad = (n) => String(n).padStart(2, '0');
-  const visible = () => cards.filter((c) => c.style.display !== 'none');
-  const step = () => {
-    const v = visible();
-    return v.length > 1 ? v[1].offsetLeft - v[0].offsetLeft : rail.clientWidth;
+  const grid = $('[data-blog-grid]');
+  if (!grid) return;
+  const cards = $$('[data-blog-card]', grid);
+  const pop = $('[data-blog-pop]');
+  const popCard = $('[data-blog-pop-card]', pop);
+  const frame = $('[data-blog-pop-frame]', pop);
+  const link = $('[data-blog-pop-link]', pop);
+  fitEmbeds();
+
+  // Click (or Enter) brings a card to the front; clicking the popped card opens Instagram.
+  let from = null;
+  const open = (card) => {
+    from = card;
+    $('[data-blog-pop-n]', pop).textContent = $('.blog-n', card).textContent;
+    $('[data-blog-pop-kind]', pop).textContent = $('.blog-kind', card).textContent;
+    link.href = card.dataset.url;
+    frame.src = card.dataset.embed;
+    pop.hidden = false;
+    lockScroll(true);
+    const s = $('.blog-embed', popCard);
+    s.style.setProperty('--s', s.clientWidth / EMBED_W);
+    card.classList.add('is-source');
+    if (reduced) return link.focus();
+    const a = card.getBoundingClientRect();
+    const b = popCard.getBoundingClientRect();
+    gsap.timeline({ onComplete: () => link.focus() })
+      .fromTo('.blog-pop-shade', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0)
+      .fromTo(popCard,
+        { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), scale: a.width / b.width },
+        { x: 0, y: 0, scale: 1, duration: 0.75, ease: 'back.out(1.25)' }, 0)
+      .fromTo('.blog-pop-close', { autoAlpha: 0, rotate: -90 }, { autoAlpha: 1, rotate: 0, duration: 0.5 }, 0.3)
+      .fromTo('.blog-pop-cta', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.45);
   };
-
-  loadInstagramEmbeds(rail);
-
-  const update = () => {
-    const max = rail.scrollWidth - rail.clientWidth;
-    const p = max > 0 ? rail.scrollLeft / max : 1;
-    const n = visible().length;
-    const i = p > 0.995 ? n : Math.min(n, Math.round(rail.scrollLeft / step()) + 1);
-    cur.textContent = pad(i);
-    total.textContent = pad(n);
-    gsap.to(bar, { scaleX: Math.max(p, 1 / Math.max(n, 1)), duration: 0.4, ease: 'power3.out', overwrite: true });
-    prev.disabled = rail.scrollLeft < 4;
-    next.disabled = rail.scrollLeft > max - 4;
+  const close = () => {
+    if (pop.hidden) return;
+    const card = from;
+    const done = () => {
+      pop.hidden = true;
+      frame.removeAttribute('src');
+      card.classList.remove('is-source');
+      gsap.set([popCard, '.blog-pop-shade'], { clearProps: 'all' });
+      lockScroll(false);
+      card.focus({ preventScroll: true });
+    };
+    if (reduced) return done();
+    const a = card.getBoundingClientRect();
+    const b = popCard.getBoundingClientRect();
+    gsap.timeline({ onComplete: done })
+      .to('.blog-pop-close', { autoAlpha: 0, duration: 0.2 }, 0)
+      .to(popCard, { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), scale: a.width / b.width, duration: 0.5, ease: 'power3.inOut' }, 0)
+      .to('.blog-pop-shade', { autoAlpha: 0, duration: 0.4 }, 0.1);
   };
-  rail.addEventListener('scroll', update, { passive: true });
-  const go = (dir) => rail.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
-  prev.addEventListener('click', () => go(-1));
-  next.addEventListener('click', () => go(1));
-
-  // Embeds change height as they load; keep ScrollTrigger and the counter in step.
-  let t;
-  new ResizeObserver(() => {
-    clearTimeout(t);
-    t = setTimeout(() => { update(); ScrollTrigger.refresh(); }, 200);
-  }).observe(track);
-
-  // Drag to scroll with a mouse (touch and trackpads scroll natively).
-  let down = null;
-  let moved = false;
-  rail.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    down = { x: e.clientX, left: rail.scrollLeft };
-    moved = false;
+  cards.forEach((card) => {
+    card.addEventListener('click', () => open(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }
+    });
   });
-  window.addEventListener('pointermove', (e) => {
-    if (!down) return;
-    const dx = e.clientX - down.x;
-    if (!moved && Math.abs(dx) > 6) { moved = true; rail.classList.add('is-dragging'); }
-    if (moved) rail.scrollLeft = down.left - dx;
-  });
-  window.addEventListener('pointerup', () => {
-    if (!down) return;
-    down = null;
-    rail.classList.remove('is-dragging');
-  });
-  rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  $$('[data-blog-close]', pop).forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  link.addEventListener('click', () => setTimeout(close, 300));
 
   // Filter chips: cards leave, the rest slide in sideways.
+  const visible = () => cards.filter((c) => c.style.display !== 'none');
   $$('[data-blog-filter]').forEach((chip) =>
     chip.addEventListener('click', () => {
       if (chip.classList.contains('is-on')) return;
       $$('[data-blog-filter]').forEach((c) => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip); });
       const k = chip.dataset.blogFilter;
-      const show = (c) => k === 'all' || c.dataset.kind === k;
       const apply = () => {
-        cards.forEach((c) => (c.style.display = show(c) ? '' : 'none'));
-        rail.scrollLeft = 0;
-        update();
-        if (!reduced) gsap.fromTo(visible(), { x: 90, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.8, stagger: 0.06, ease: 'expo.out', clearProps: 'transform' });
+        cards.forEach((c) => (c.style.display = k === 'all' || c.dataset.kind === k ? '' : 'none'));
+        if (!reduced) gsap.fromTo(visible(), { x: 70, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.8, stagger: 0.05, ease: 'expo.out', clearProps: 'transform' });
         ScrollTrigger.refresh();
       };
       if (reduced) return apply();
-      gsap.to(visible(), { x: -60, autoAlpha: 0, duration: 0.3, stagger: 0.02, ease: 'power2.in', onComplete: apply });
+      gsap.to(visible(), { x: -50, autoAlpha: 0, duration: 0.28, stagger: 0.02, ease: 'power2.in', onComplete: apply });
     })
   );
 
-  // Entrance: cards slide in from the right, one after another.
+  // Entrance: each row slides in from the right, card after card.
   if (!reduced) {
-    gsap.set(cards, { x: 140, autoAlpha: 0 });
-    ScrollTrigger.create({
-      trigger: rail,
-      start: 'top 85%',
+    gsap.set(cards, { x: 110, autoAlpha: 0 });
+    ScrollTrigger.batch(cards, {
+      start: 'top 92%',
       once: true,
-      onEnter: () => gsap.to(cards, { x: 0, autoAlpha: 1, duration: 1.1, stagger: 0.07, ease: 'expo.out', clearProps: 'transform' }),
+      onEnter: (els) => gsap.to(els, { x: 0, autoAlpha: 1, duration: 1, stagger: 0.08, ease: 'expo.out', clearProps: 'transform' }),
     });
   }
-  update();
 }
 
 /* ---------------- Boot ---------------- */
