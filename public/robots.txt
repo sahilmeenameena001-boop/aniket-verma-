@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aniket-verma-ten.vercel.app/sitemap.xml
+Sitemap: https://www.aniket-verma-ten.in/sitemap.xml
