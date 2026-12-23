@@ -12,6 +12,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const articles = loadArticles(join(root, 'BLOG'), blogMeta);
 // Instagram posts from BLOG/instagram-embeds.txt, in the order they appear there.
 const instaPosts = loadInstagram(join(root, 'BLOG', 'instagram-embeds.txt'));
+// Public address of the site. Change this when a custom domain is connected in Vercel.
+const SITE_URL = 'https://aniket-verma-ten.vercel.app';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 
@@ -168,7 +170,9 @@ function layout({ title, description, active, body, bodyClass = '', credit = '' 
 <meta name="theme-color" content="#14161a">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="/images/av-robe.jpg">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${SITE_URL}/images/av-robe.jpg">
+<!--seo-url-->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>(function(d,s){d.classList.add('js');try{if(!s.getItem('av-loaded'))d.classList.add('first-visit');if(s.getItem('av-transition'))d.classList.add('transitioning');}catch(e){}})(document.documentElement,sessionStorage)</script>
 <script type="module" src="/src/main.js"></script>
@@ -965,10 +969,27 @@ const pages = {
 practices.forEach((p) => (pages[`practice-areas/${p.slug}/index.html`] = practicePage(p)));
 articles.forEach((a) => (pages[`insights/${a.slug}/index.html`] = articlePage(a)));
 
+// Public URL for a generated file: about/index.html -> /about/
+const urlFor = (file) => `${SITE_URL}/${file.replace(/index\.html$/, '')}`;
+
 for (const [file, html] of Object.entries(pages)) {
   const out = join(root, file);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, html);
+  // 404 gets noindex; every other page gets its canonical address.
+  const seo = file === '404.html'
+    ? '<meta name="robots" content="noindex">'
+    : `<link rel="canonical" href="${urlFor(file)}">\n<meta property="og:url" content="${urlFor(file)}">`;
+  writeFileSync(out, html.replace('<!--seo-url-->', seo));
 }
+
+// Sitemap and robots.txt go in public/ so Vite copies them to the site root.
+const today = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${Object.keys(pages).filter((f) => f !== '404.html').map((f) => `  <url><loc>${urlFor(f)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+writeFileSync(join(root, 'public', 'sitemap.xml'), sitemap);
+writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 writeFileSync(join(root, 'pages.json'), JSON.stringify(Object.keys(pages), null, 2));
 console.log(`Generated ${Object.keys(pages).length} pages`);
