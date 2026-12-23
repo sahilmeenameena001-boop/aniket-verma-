@@ -13,7 +13,7 @@ const articles = loadArticles(join(root, 'BLOG'), blogMeta);
 // Instagram posts from BLOG/instagram-embeds.txt, in the order they appear there.
 const instaPosts = loadInstagram(join(root, 'BLOG', 'instagram-embeds.txt'));
 // Public address of the site. Change this when a custom domain is connected in Vercel.
-const SITE_URL = 'https://aniket-verma-ten.vercel.app';
+const SITE_URL = 'https://www.aniket-verma-ten.in';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 
